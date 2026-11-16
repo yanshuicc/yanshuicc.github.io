@@ -88,14 +88,20 @@
 <!--mathjax 用以支持latex数学公式-->
 <script>
     window.MathJax = {
+      loader: {
+        load: ['[tex]/enclose']
+      },
       tex: {
         // 行内公式：支持 \( ... \)
         inlineMath: [['$', '$'],['\\(', '\\)']],
         // 显示公式（居中）：支持 \[ ... \] 和 $$ ... $$
         displayMath: [['\\[', '\\]'], ['$$', '$$']],
-        processEscapes: true
+        processEscapes: true,
+        packages: {'[+]': ['enclose'],},
+        tags: 'ams',
+        tagSide: 'right', // 确保编号在右侧（默认值）
+        tagIndent: '1em'  // 调整编号与公式的间距
       },
-      
       options: {
         // 避免在代码块中误渲染
         skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
