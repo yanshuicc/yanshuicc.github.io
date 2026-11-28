@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>系统/软件命令记录 | 心物婉转</title>
+    <meta name="author" content="Mukosame" />
+    <meta name="renderer" content="webkit">
+    <meta name="description" content="Everything about xwwz" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <link rel="stylesheet" href="/css/default.css" type="text/css" />
+    <link rel="stylesheet" href="/css/header.css" type="text/css" />
+    <link rel="stylesheet" href="/css/search.css" type="text/css" />
+    
+    <link rel="stylesheet" href="/css/article.css" />
+        
+    <link rel="stylesheet" href="/css/outline.css" />
+        
+    
+    
+    
+    <link rel="stylesheet" href="/css/code.css" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="alternate" type="application/atom+xml" title="Recent Entries" href="/atom.xml" />
+    <script src="/js/jquery-1.7.1.min.js" type="text/javascript"></script>
+</head>
+
+<body>
+    <!--导航栏-->
+<header class="site-header">
+    <div class="header-inner">
+        <div class="site-brand">
+            <a href="/" class="site-title">偶得集</a>
+            <div id="random-line" class="random-line"></div>
+        </div>
+
+        <nav class="site-nav">
+            <a href="/" >随笔</a>
+            <a href="/thinking/" >灵光</a>
+            <a href="/memory" >知识库</a>
+            <a href="/project" >项目</a>
+        </nav>
+    </div>
+</header>
+
+<!--动态加载随机名言-->
+<script src="/js/random-line.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script>
+<script src="/js/code-tools.js"></script> <!--文章的灰色背景-->
+<link rel="stylesheet" href="/js/prettify/prettify.css" />
+<style type="text/css">
+    body { background:#e8e8e8; }
+    @media screen and (max-width: 750px){
+        body { background:#fff; }
+    }
+    @media screen and (max-width: 1020px){
+        body { background:#fff; }
+    }
+</style>
+
+
+<div id="content">
+    <aside class="sidenav" id="sidenav">
+        <div class="sidenav-header">
+            <span class="sidenav-title">目录</span>
+            <button class="sidenav-toggle" id="sidenavToggle" aria-label="折叠目录">−</button>
+        </div>
+        <div class="sidenav-body" id="sidenavBody">
+            <ul><li><a href="#linux运维命令">linux运维命令</a><ul><li><a href="#配置ssh免密访问">配置ssh免密访问</a></li><li><a href="#文件整理">文件整理</a></li></ul></li><li><a href="#docker">docker</a><ul><li><a href="#清理悬空镜像">清理悬空镜像</a></li></ul></li><li><a href="#windows运维指令">Windows运维指令</a><ul><li><a href="#同时启用静态ip和dhcp">同时启用静态ip和DHCP</a></li></ul></li></ul>
+        </div>
+    </aside>
+
+    <div class="entry">
+        <div class="entry-title"><a href="/linux%E8%BF%90%E7%BB%B4" title="系统/软件命令记录">系统/软件命令记录</a></div>
+        <div class="entry-date">2026-11-21</div>
+        <h1 id="linux运维命令">linux运维命令</h1>
+
+<h2 id="配置ssh免密访问">配置ssh免密访问</h2>
+
+<p>本地生成密钥对，然后将本地公钥放入服务端的文件.ssh/authorized_keys中</p>
+
+<p>本地是对称密钥对，将公钥交付即可。Windows生成的密钥路径为C:\Users\xx.ssh。</p>
+
+<ul>
+  <li>~/.ssh/id_ed25519 —— 私钥，绝不能给任何人</li>
+  <li>~/.ssh/id_ed25519.pub —— 公钥，可以随便分发</li>
+</ul>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="rouge-code"><pre><span class="c"># 1. 本地：生成密钥对（如果没有）</span>
+ssh-keygen <span class="nt">-t</span> ed25519 <span class="nt">-C</span> <span class="s2">"your@email.com"</span>
+<span class="c"># 2. 本地：把公钥推送到远程</span>
+ssh-copy-id user@server.com
+<span class="c"># 3. 测试</span>
+ssh user@server.com
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>另外本地的~/.ssh/config (C:\Users\xx.ssh\config) 文件可以配置访问别名和端口。</p>
+
+<h2 id="文件整理">文件整理</h2>
+
+<p>disk free查看磁盘分区使用情况，disk usage查看文件/目录的空间占用大小</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+</pre></td><td class="rouge-code"><pre><span class="c"># 递归列出所有文件大小，按大小降序排序</span>
+<span class="c"># -a：显示所有文件（不只是目录） -h：人类可读格式（KB / MB / GB） .：当前目录 sort -rh：按人类可读的大小逆序排序（-r 逆序，-h 识别 10K、5M 这类格式） head -20：只看前 20 个最大的</span>
+<span class="nb">du</span> <span class="nt">-ah</span> <span class="nb">.</span> | <span class="nb">sort</span> <span class="nt">-rh</span> | <span class="nb">head</span> <span class="nt">-20</span>
+
+<span class="c"># 只看目录（不含文件），找出最大的目录</span>
+<span class="nb">du</span> <span class="nt">-h</span> <span class="nt">--max-depth</span><span class="o">=</span>1 <span class="nb">.</span> | <span class="nb">sort</span> <span class="nt">-rh</span>
+<span class="c"># 等价</span>
+<span class="nb">du</span> <span class="nt">-h</span> <span class="nt">-d</span> 1 <span class="nb">.</span> | <span class="nb">sort</span> <span class="nt">-rh</span>
+
+<span class="c"># 出当前目录下最大的文件</span>
+<span class="nb">du</span> <span class="nt">-ah</span> <span class="nb">.</span> | <span class="nb">sort</span> <span class="nt">-rh</span> | <span class="nb">head</span>    
+
+<span class="c"># 排除目录node_modules和.git</span>
+<span class="nb">du</span> <span class="nt">-ah</span> <span class="nt">--exclude</span><span class="o">=</span>node_modules <span class="nt">--exclude</span><span class="o">=</span>.git <span class="nb">.</span> | <span class="nb">sort</span> <span class="nt">-rh</span> 
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h1 id="docker">docker</h1>
+
+<h2 id="清理悬空镜像">清理悬空镜像</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="rouge-code"><pre># 列出 Images / Containers / Local Volumes 的占用和 RECLAIMABLE 大小。
+docker system df
+
+#只删悬空镜像
+docker image prune -f
+
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h1 id="windows运维指令">Windows运维指令</h1>
+
+<h2 id="同时启用静态ip和dhcp">同时启用静态ip和DHCP</h2>
+
+<p>手动网络控制中心配置为DHCP，然后脚本同时启用静态ip和DHCP，脚本配置静态ip</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="n">netsh</span><span class="w"> </span><span class="nx">interface</span><span class="w"> </span><span class="nx">ipv4</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">interface</span><span class="w"> </span><span class="nx">interface</span><span class="o">=</span><span class="s2">"以太网"</span><span class="w"> </span><span class="n">dhcpstaticipcoexistence</span><span class="o">=</span><span class="n">enabled</span><span class="w">
+</span><span class="nx">netsh</span><span class="w"> </span><span class="nx">interface</span><span class="w"> </span><span class="nx">ipv4</span><span class="w"> </span><span class="nx">add</span><span class="w"> </span><span class="nx">address</span><span class="w"> </span><span class="nx">name</span><span class="o">=</span><span class="s2">"以太网"</span><span class="w"> </span><span class="n">address</span><span class="o">=</span><span class="mf">192.168</span><span class="o">.</span><span class="nf">2</span><span class="o">.</span><span class="nf">166</span><span class="w"> </span><span class="n">mask</span><span class="o">=</span><span class="mf">255.255</span><span class="o">.</span><span class="nf">255</span><span class="o">.</span><span class="nf">0</span><span class="w">
+</span><span class="n">netsh</span><span class="w"> </span><span class="nx">interface</span><span class="w"> </span><span class="nx">ipv4</span><span class="w"> </span><span class="nx">add</span><span class="w"> </span><span class="nx">address</span><span class="w"> </span><span class="nx">name</span><span class="o">=</span><span class="s2">"以太网"</span><span class="w"> </span><span class="n">address</span><span class="o">=</span><span class="mf">192.168</span><span class="o">.</span><span class="nf">160</span><span class="o">.</span><span class="nf">166</span><span class="w"> </span><span class="n">mask</span><span class="o">=</span><span class="mf">255.255</span><span class="o">.</span><span class="nf">255</span><span class="o">.</span><span class="nf">0</span><span class="w">
+</span></pre></td></tr></tbody></table></code></pre></div></div>
+
+
+        
+        
+    </div>
+</div>
+
+<script>
+    (function () {
+        var $side = $('#sidenav');
+        var $btn = $('#sidenavToggle');
+        var $body = $('#sidenavBody');
+    
+        /* ===== 1. 整体折叠 ===== */
+        $btn.on('click', function () {
+            $side.toggleClass('collapsed');
+            $btn.text($side.hasClass('collapsed') ? '+' : '−');
+        });
+    
+        /* ===== 2. 每级独立折叠 ===== */
+        $body.find('li').each(function () {
+            var $li = $(this);
+            var $sub = $li.children('ul');
+            if (!$sub.length) 
+            {
+                return;
+            }
+            $li.addClass('has-children');
+    
+            var $toggle = $('<span class="toc-toggle" aria-label="折叠该级">−</span>');
+            $li.prepend($toggle);
+        });
+    
+        $body.on('click', '.toc-toggle', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $li = $(this).closest('li');
+            $li.toggleClass('collapsed');
+            $(this).text($li.hasClass('collapsed') ? '+' : '−');
+        });
+    })();
+</script>
+ 
+</body>
+
+</html>

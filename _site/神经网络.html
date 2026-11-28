@@ -131,7 +131,7 @@
             <button class="sidenav-toggle" id="sidenavToggle" aria-label="折叠目录">−</button>
         </div>
         <div class="sidenav-body" id="sidenavBody">
-            <ul><li><a href="#生成数据集">生成数据集</a></li><li><a href="#逻辑回归">逻辑回归</a></li><li><a href="#训练一个神经网络">训练一个神经网络</a><ul><li><a href="#输出层的节点为什么选择2">输出层的节点为什么选择2</a></li><li><a href="#激活函数">激活函数</a></li><li><a href="#如何预测">如何预测</a></li><li><a href="#学习参数">学习参数</a><ul><li><a href="#step-1">Step 1</a><ul><li><a href="#实现">实现</a></li></ul></li></ul></li><li><a href="#隐藏层大小的影响">隐藏层大小的影响</a></li><li><a href="#练习">练习</a></li><li><a href="#杂项">杂项</a></li></ul></li></ul>
+            <ul><li><a href="#生成数据集">生成数据集</a></li><li><a href="#逻辑回归">逻辑回归</a></li><li><a href="#训练一个神经网络">训练一个神经网络</a><ul><li><a href="#输出层的节点为什么选择2">输出层的节点为什么选择2</a></li><li><a href="#激活函数">激活函数</a></li><li><a href="#如何预测">如何预测</a></li><li><a href="#学习参数">学习参数</a><ul><li><a href="#step-1计算输出层的误差项">Step 1：计算输出层的误差项</a></li><li><a href="#step-2计算隐藏层的误差项">Step 2：计算隐藏层的误差项</a></li><li><a href="#step-3计算对输出层权重-w_2-的梯度">Step 3：计算对输出层权重 $W_2$ 的梯度</a></li><li><a href="#step-4计算对输出层偏置-b_2-的梯度">Step 4：计算对输出层偏置 $b_2$ 的梯度</a></li><li><a href="#step-5计算对隐藏层权重-w_1-的梯度">Step 5：计算对隐藏层权重 $W_1$ 的梯度</a></li><li><a href="#step-6计算对隐藏层偏置-b_1-的梯度">Step 6：计算对隐藏层偏置 $b_1$ 的梯度</a><ul><li><a href="#实现">实现</a></li></ul></li></ul></li><li><a href="#隐藏层大小的影响">隐藏层大小的影响</a></li><li><a href="#练习">练习</a></li><li><a href="#杂项">杂项</a></li></ul></li></ul>
         </div>
     </aside>
 
@@ -274,6 +274,10 @@
 
 \[step5: 计算损失 L=-\sum_{c=1}^C y_c\log \hat y_c\]
 
+<blockquote>
+  <p>step1中在数学教材或者理论推导中，偏向于使用列向量$z_1 = W_1 x + b_1$。在实际代码工程中，更加倾向于列向量z_1 = W_1 x + b_1，为了便于GPU并行计算，通常会把一批数据（Batch）一起送入网络。在 C/C++、Python (NumPy/PyTorch) 中，由于为了保持内存地址连续性，多维数组默认是行优先（Row-major）存储的。二者本质上是等价的。</p>
+</blockquote>
+
 <h2 id="学习参数">学习参数</h2>
 
 <p>学习网络的参数意味着找到使训练数据上的误差最小化的参数（$W_1, b_1, W_2, b_2$）。但如何定义误差？称衡量误差的函数称作损失函数，可以参考<a href="post_url _posts/memory/2026-10-30-损失函数">这里</a>。对于 softmax 输出，一个常见的选择是分类交叉熵损失（也叫负对数似然）。如果有 $N$ 个训练样本和 $C$ 个类别，那么预测 $\hat{y}$ 相对于真实标签 $y$ 的损失为：</p>
@@ -303,15 +307,11 @@ L(y,\hat{y}) = - \frac{1}{N} \sum_{n \in N} \sum_{i \in C} y_{n,i} \log\hat{y}_{
 
 <p>其中，$\delta$ 表示<strong>损失对某一层预激活 $z$ 的梯度</strong>，预激活是神经元在经过激活函数之前的 $z$ 值。接下来详细解释反向传播各个步骤的细节。公式中的 ∘ 表示哈达玛积（Hadamard product），即两个同维度矩阵或向量对应位置的元素相乘。</p>
 
-<h3 id="step-1">Step 1</h3>
+<h3 id="step-1计算输出层的误差项">Step 1：计算输出层的误差项</h3>
 
-<p>先对 $\hat y_c$ 求导，这里的 $\hat y_c$ 表示第c个分类预测概率。</p>
-
-\[\frac{\partial L}{\partial \hat y_c}
-=
--\frac{y_c}{\hat y_c}\]
-
-<p>再经过 softmax 的偏导计算，具体推导参考<a href="/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86#交叉熵与Softmax偏导计算">交叉熵与Softmax偏导计算</a>：</p>
+<p>$
+\delta_3 = \hat{y} - y 
+$中的 $\delta_3$ 实际上是损失函数对输出层<strong>线性输入</strong> $z_2$ 的偏导：$\frac{\partial L}{\partial z_2}$。由于交叉熵 和 Softmax 的完美性质，导数化简后恰好就是预测概率减去真实标签，更加详细的推导过程参考<a href="/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86#交叉熵与Softmax偏导计算">交叉熵与Softmax偏导计算</a>。</p>
 
 \[\begin{aligned}
 \delta_{3,j}
@@ -324,9 +324,63 @@ L(y,\hat{y}) = - \frac{1}{N} \sum_{n \in N} \sum_{i \in C} y_{n,i} \log\hat{y}_{
 &amp;=\hat y_j-y_j .
 \end{aligned}\]
 
-<p>向量形式：</p>
+<p>其向量形式为：$\delta_3=\hat y-y$</p>
 
-\[\boxed{\delta_3=\hat y-y}\]
+<h3 id="step-2计算隐藏层的误差项">Step 2：计算隐藏层的误差项</h3>
+
+<p>步骤2的目标是求隐藏层的误差项 $\delta_2 = \frac{\partial L}{\partial z_1}$。根据多元复合函数的<strong>链式法则</strong>，误差从 $z_2$ 传到 $z_1$，需要经过中间变量 $a_1$，即：
+\(\delta_2 = \frac{\partial L}{\partial z_1} = \frac{\partial L}{\partial z_2} \cdot \frac{\partial z_2}{\partial a_1} \cdot \frac{\partial a_1}{\partial z_1}\)</p>
+
+<p>把这个长式子拆成三段分别求导：</p>
+
+<p><strong>第 1 段：$\frac{\partial L}{\partial z_2}$ （输出层误差）</strong></p>
+
+<p>这一项是Step 1计算的输出层误差 $\frac{\partial L}{\partial z_2} = \delta_3$：</p>
+
+<p><strong>第 2 段：$\frac{\partial z_2}{\partial a_1}$ （线性层反向传播）</strong></p>
+
+<p>根据前向传播公式 $z_2 = W_2 a_1 + b_2$，对 $a_1$ 求导。
+根据矩阵求导法则，线性变换 $z = W a$ 中，$\frac{\partial z}{\partial a}$ 就是权重矩阵的转置。
+\(\frac{\partial z_2}{\partial a_1} = W_2^T\)
+因此，传入隐藏层的总误差（即 $L$ 对 $a_1$ 的偏导）为：
+\(\frac{\partial L}{\partial a_1} = \frac{\partial L}{\partial z_2} \cdot \frac{\partial z_2}{\partial a_1} = \delta_3 W_2^T \quad (\text{或 } W_2^T \delta_3)\)</p>
+
+<p><strong>第 3 段：$\frac{\partial a_1}{\partial z_1}$ （激活函数反向传播）</strong></p>
+
+<p>根据前向传播公式 $a_1 = \tanh(z_1)$。
+因为 $\tanh$ 是逐元素（element-wise）作用的函数，所以它对向量 $z_1$ 的导数是一个<strong>雅可比矩阵（Jacobian Matrix）</strong>，且该矩阵是一个对角矩阵：
+\(\frac{\partial a_1}{\partial z_1} = \text{diag}(\tanh'(z_1)) = \text{diag}(1 - \tanh^2(z_1))\)
+根据矩阵乘法规则，一个列向量乘上一个对角矩阵，等价于这两个向量的<strong>逐元素相乘（哈达玛积，用 $\circ$ 表示）</strong>。所以：
+\(\frac{\partial L}{\partial a_1} \cdot \frac{\partial a_1}{\partial z_1} = \frac{\partial L}{\partial a_1} \circ (1 - \tanh^2(z_1))\)</p>
+
+\[\delta_2 = (1 - \tanh^2 z_1) \circ \delta_3 W_2^T\]
+
+<h3 id="step-3计算对输出层权重-w_2-的梯度">Step 3：计算对输出层权重 $W_2$ 的梯度</h3>
+<p>\(\frac{\partial L}{\partial W_2} = a_1^T \delta_3\)</p>
+<ul>
+  <li><strong>含义</strong>：根据链式法则，权重梯度 = 输入给该层的激活值 $\times$ 该层的误差项。</li>
+  <li><strong>细节</strong>：$a_1$ 是隐藏层传给输出层的输出，$\delta_3$ 是输出层的误差。这里的 $a_1^T$ 是行向量，$\delta_3$ 是列向量，两者相乘得到一个与 $W_2$ 维度相同的<strong>矩阵</strong>。</li>
+</ul>
+
+<h3 id="step-4计算对输出层偏置-b_2-的梯度">Step 4：计算对输出层偏置 $b_2$ 的梯度</h3>
+<p>\(\frac{\partial L}{\partial b_2} = \delta_3\)</p>
+<ul>
+  <li><strong>含义</strong>：偏置项（常数项）的导数就是该层的误差项。</li>
+  <li><strong>细节</strong>：因为 $z_2 = W_2 a_1 + b_2$，对 $b_2$ 求导直接等于 $\delta_3$。如果是对一个 Batch 计算，这里通常是求 $\delta_3$ 的按列求和。</li>
+</ul>
+
+<h3 id="step-5计算对隐藏层权重-w_1-的梯度">Step 5：计算对隐藏层权重 $W_1$ 的梯度</h3>
+<p>\(\frac{\partial L}{\partial W_1} = x^T \delta_2\)</p>
+<ul>
+  <li><strong>含义</strong>：同理，隐藏层权重的梯度 = 输入层给的输入值 $\times$ 隐藏层的误差项。</li>
+  <li><strong>细节</strong>：$x$ 是输入数据，$\delta_2$ 是隐藏层的误差。$x^T$（行向量）乘以 $\delta_2$（列向量）得到权重矩阵 $W_1$ 的梯度。</li>
+</ul>
+
+<h3 id="step-6计算对隐藏层偏置-b_1-的梯度">Step 6：计算对隐藏层偏置 $b_1$ 的梯度</h3>
+<p>\(\frac{\partial L}{\partial b_1} = \delta_2\)</p>
+<ul>
+  <li><strong>含义</strong>：隐藏层偏置的梯度直接等于隐藏层的误差项。</li>
+</ul>
 
 <pre><code class="language-mermaid">flowchart LR
     subgraph IL["① 输入层 (d=2)"]
