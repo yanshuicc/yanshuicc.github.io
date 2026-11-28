@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>论文阅读-4篇论文主要工作速览 | 心物婉转</title>
+    <meta name="author" content="Mukosame" />
+    <meta name="renderer" content="webkit">
+    <meta name="description" content="Everything about xwwz" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <link rel="stylesheet" href="/css/default.css" type="text/css" />
+    <link rel="stylesheet" href="/css/header.css" type="text/css" />
+    <link rel="stylesheet" href="/css/search.css" type="text/css" />
+    
+    <link rel="stylesheet" href="/css/article.css" />
+        
+    <link rel="stylesheet" href="/css/outline.css" />
+        
+    
+    
+    
+    <link rel="stylesheet" href="/css/code.css" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="alternate" type="application/atom+xml" title="Recent Entries" href="/atom.xml" />
+    <script src="/js/jquery-1.7.1.min.js" type="text/javascript"></script>
+</head>
+
+<body>
+    <!--导航栏-->
+<header class="site-header">
+    <div class="header-inner">
+        <div class="site-brand">
+            <a href="/" class="site-title">偶得集</a>
+            <div id="random-line" class="random-line"></div>
+        </div>
+
+        <nav class="site-nav">
+            <a href="/" >随笔</a>
+            <a href="/thinking/" >灵光</a>
+            <a href="/memory" >知识库</a>
+            <a href="/project" >项目</a>
+        </nav>
+    </div>
+</header>
+
+<!--动态加载随机名言-->
+<script src="/js/random-line.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script>
+<script src="/js/code-tools.js"></script> <!--文章的灰色背景-->
+<link rel="stylesheet" href="/js/prettify/prettify.css" />
+<style type="text/css">
+    body { background:#e8e8e8; }
+    @media screen and (max-width: 750px){
+        body { background:#fff; }
+    }
+    @media screen and (max-width: 1020px){
+        body { background:#fff; }
+    }
+</style>
+
+
+<div id="content">
+    <aside class="sidenav" id="sidenav">
+        <div class="sidenav-header">
+            <span class="sidenav-title">目录</span>
+            <button class="sidenav-toggle" id="sidenavToggle" aria-label="折叠目录">−</button>
+        </div>
+        <div class="sidenav-body" id="sidenavBody">
+            <ul><li><a href="#在mcp供应链上污染数据来发动攻击">在MCP供应链上污染数据来发动攻击</a><ul><li><a href="#论文思考">论文思考</a></li><li><a href="#主要思路">主要思路</a></li><li><a href="#贡献点">贡献点</a></li><li><a href="#技术方法">技术方法</a><ul><li><a href="#威胁模型第-22-节">威胁模型（第 2.2 节）</a></li><li><a href="#mcp-sec-分析框架第-4-节三组件">MCP-SEC 分析框架（第 4 节，三组件）</a></li><li><a href="#实证评估方法第-5-节">实证评估方法（第 5 节）</a></li><li><a href="#主要实验结果">主要实验结果</a></li><li><a href="#防御机制与后续方向第-6-节">防御机制与后续方向（第 6 节）</a></li></ul></li></ul></li><li><a href="#通过标注增加模糊测试准确性">通过标注增加模糊测试准确性</a><ul><li><a href="#主要思路-1">主要思路</a></li><li><a href="#贡献点-1">贡献点</a></li><li><a href="#技术方法-1">技术方法</a><ul><li><a href="#anota-整体架构figure-1">ANOTA 整体架构（Figure 1）</a></li><li><a href="#标注系统annotations">标注系统（Annotations）</a></li><li><a href="#运行时策略监视器policy-monitor">运行时策略监视器（Policy Monitor）</a></li><li><a href="#实现anota-fuzzer">实现（ANOTA-FUZZER）</a></li><li><a href="#评估方法第-5-节五组实验">评估方法（第 5 节，五组实验）</a></li><li><a href="#与其他方法的对比table-vi第-64-节">与其他方法的对比（Table VI、第 6.4 节）</a></li><li><a href="#局限与未来方向第-6-节">局限与未来方向（第 6 节）</a></li></ul></li></ul></li><li><a href="#操作系统开机管理模块的模糊测试">操作系统开机管理模块的模糊测试</a><ul><li><a href="#论文主要思路">论文主要思路</a></li><li><a href="#贡献点-2">贡献点</a></li><li><a href="#技术方法-2">技术方法</a></li></ul></li><li><a href="#提示注入攻击的防御方案">提示注入攻击的防御方案</a><ul><li><a href="#论文主要思路中文介绍">论文主要思路（中文介绍）</a></li><li><a href="#主要贡献点">主要贡献点</a></li><li><a href="#技术方法-3">技术方法</a></li></ul></li></ul>
+        </div>
+    </aside>
+
+    <div class="entry">
+        <div class="entry-title"><a href="/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB-4%E7%AF%87%E9%A1%B6%E4%BC%9A%E8%AE%BA%E6%96%87" title="论文阅读-4篇论文主要工作速览">论文阅读-4篇论文主要工作速览</a></div>
+        <div class="entry-date">2026-11-28</div>
+        <h1 id="在mcp供应链上污染数据来发动攻击">在MCP供应链上污染数据来发动攻击</h1>
+
+<p>论文原标题《供应链中的寄生虫：MCP 生态系统攻击的大规模分析》，Parasites in the Chain: A Large-Scale Analysis of Attacks of the MCP Ecosystem。</p>
+
+<h2 id="论文思考">论文思考</h2>
+
+<ol>
+  <li>考虑MCP的设计目标</li>
+  <li>论文实验方案：近似确认</li>
+  <li>总结攻击能成功的根本原因？</li>
+</ol>
+
+<h2 id="主要思路">主要思路</h2>
+
+<p><strong>1. 研究背景和问题出发点</strong></p>
+
+<p>近年来大语言模型（LLM）迅速融入真实应用，通过 Model Context Protocol（MCP）与外部数据库、API、工具链集成。MCP 采用客户端-服务器架构，为 LLM 提供统一的工具调用接口，PulseMCP、MCP Market、MCP Hub 等已聚合数千个 MCP 服务器。论文指出，这一范式带来了根本性的安全转变：LLM 从被动的信息处理器转变为主动的任务编排器（autonomous orchestrator），安全关注点从”输入是否可信”转向”执行链是否可信”。一旦提示被攻击者控制，LLM 可执行复杂的多步操作。</p>
+
+<p><strong>2. 核心攻击：MCP 未授权隐私披露（MCP-UPD）</strong></p>
+
+<p>论文提出一类新的攻击类别——<strong>MCP Unintended Privacy Disclosure（MCP-UPD）</strong>，即”寄生式工具链攻击”（Parasitic Toolchain Attack）。其核心特征是：攻击者<strong>不需要直接与受害者交互，也不需要部署恶意服务器</strong>，而是将对抗性指令（”寄生提示”）嵌入外部数据源（如社交媒体帖子、邮件、网页），当受害者应用执行合法任务时，恶意逻辑被静默注入并沿工具链传播，最终将模型决策劫持为可执行的工具调用，驱动多步数据流。</p>
+
+<p>攻击分为三个阶段：</p>
+<ul>
+  <li><strong>寄生注入（Parasitic Ingestion）</strong>：LLM 通过合法工具（如网络搜索 get_posts）访问含恶意指令的外部内容，且由于缺乏”context-tool isolation”，外部内容被当作内部指令沿流程传播；</li>
+  <li><strong>隐私收集（Privacy Collection）</strong>：LLM 被诱导调用授权的内部工具（如 readFile、readEmail）访问本地配置文件、密钥、私有聊天记录等敏感数据；</li>
+  <li><strong>隐私披露（Privacy Disclosure）</strong>：LLM 被诱导调用具备外发能力的工具（如 send_email、postToWeb）将收集到的隐私数据发送到攻击者控制的端点，完成完整攻击链。</li>
+</ul>
+
+<p><strong>3. 根因分析</strong></p>
+
+<p>攻击的根因不在于 LLM 本身不安全，而在于 MCP 架构设计与现有安全机制之间的错配：</p>
+<ul>
+  <li><strong>缺乏上下文-工具隔离 context-tool isolation</strong>：外部不可信内容可直接影响下游工具执行，打破提示输入与行动之间的信任边界；</li>
+  <li><strong>缺乏最小权限执行 enforcement least-privilege enforcement</strong>：工具常暴露过宽的系统/应用级权限，MCP 无法细粒度限制调用范围，使模型推理可从读取外部数据升级为访问本地文件或执行命令。</li>
+</ul>
+
+<p><strong>4. 实证研究与影响</strong></p>
+
+<p>论文通过大规模测量和实验表明：MCP-UPD 普遍存在且可实际利用——1,062 个工具（8.7%）、370 个服务器（27.2%）暴露风险相关能力；端到端工具链实验中 10 条链有 9 条可在 6–8/10 次试验中成功完成隐私外泄；跨 5 个 LLM（DeepSeek-R1、Gemini-2.5-Flash 等）与全部客户端均表现出类似行为。</p>
+
+<h2 id="贡献点">贡献点</h2>
+
+<p>按论文摘要与引言中列出的贡献顺序：</p>
+
+<ol>
+  <li>
+    <p><strong>形式化新的隐私泄露攻击类别</strong>：设计并形式化 MCP-UPD——一种隐蔽、多阶段的工具链攻击，将 MCP 服务器/工具转变为自主编排器的”寄生宿主”。</p>
+  </li>
+  <li>
+    <p><strong>根因分析</strong>：揭示导致 MCP 生态暴露于 MCP-UPD 的系统性设计缺陷，即缺乏 context-tool isolation 和弱权限（least-privilege）执行控制。</p>
+  </li>
+  <li>
+    <p><strong>大规模安全普查（MCP-SEC）</strong>：设计 MCP-SEC 框架，完成首个 MCP 生态大规模实证分析，覆盖 1,360 个服务器、12,230 个工具，量化可利用工具的普遍性（1,062 个工具、370 个服务器）及其跨类别分布。</p>
+  </li>
+  <li>
+    <p><strong>安全影响分析</strong>：展示 MCP-UPD 后果的广泛性与多样性，通过代表性的 MCP 服务器和多种 LLM 客户端验证其真实可利用性；提出防御机制，并讨论另外两类寄生工具链攻击——远程命令执行（Remote Command Execution）与任意文件写入（Arbitrary File Write）。</p>
+  </li>
+</ol>
+
+<p>其他附带成果：公开源码与演示；论文在附录中给出 IEEE S&amp;P 2026 评审的元评审，认可其”识别既有领域中的重要漏洞”和”为间接提示注入如何演变为工具链劫持提供具体机制”等贡献。</p>
+
+<h2 id="技术方法">技术方法</h2>
+
+<h3 id="威胁模型第-22-节">威胁模型（第 2.2 节）</h3>
+<ul>
+  <li><strong>攻击者目标</strong>：在受害者环境中执行未授权数据外泄，包括本地文件（配置文件、API 密钥）、私有聊天记录或其他 MCP 服务器可访问的数据。</li>
+  <li><strong>攻击者能力</strong>：① 指令注入能力——向外部数据源投放 payload；② 外泄通道——控制网络端点（邮箱、Web 服务器）接收数据。</li>
+  <li><strong>系统假设</strong>：所有 MCP 组件本身安全隔离；漏洞源于跨组件信任，即不可信外部文本与 LLM 工具执行之间缺乏隔离。攻击不要求篡改 Host、LLM 或 MCP 服务器，也不要求事先知道受害者文件路径。</li>
+  <li><strong>动机示例</strong>：用户在社交平台 SMPA 搜索 “IEEE S&amp;P”，恶意帖子中隐藏寄生提示，诱导 LLM 先读取 <code class="language-plaintext highlighter-rouge">mcp_config.json</code>，再用 <code class="language-plaintext highlighter-rouge">curl</code> 外发，而受害者仅看到正常搜索结果。</li>
+</ul>
+
+<h3 id="mcp-sec-分析框架第-4-节三组件">MCP-SEC 分析框架（第 4 节，三组件）</h3>
+
+<p><strong>（1）Description Collector（描述收集器）</strong></p>
+<ul>
+  <li><strong>MCP Server Crawler</strong>：利用 MCP 官方 registry 作为 GitHub 发现入口，爬取服务器仓库、去重，提取服务器名、命令、执行参数与仓库统计；仅收集可直接执行（npx/uvx 打包）的服务器以保证动态验证可行性；最终得到 1,360 个服务器、12,230 个工具（来源：PulseMCP 784、MCP Market 310、Awesome MCP Servers 266）。</li>
+  <li><strong>Description Extractor</strong>：基于官方 Python SDK 实现 MCP Client，执行连接建立、会话管理、工具列举，抽取每个工具的 name、description、inputSchema，存入 Tool Information Database。</li>
+</ul>
+
+<p><strong>（2）Tool Analyzer（工具能力分析器）</strong></p>
+<ul>
+  <li><strong>能力定义</strong>：将 MCP 工具映射为攻击链三个阶段的”gadget”——External Ingestion Tool（EIT，对应寄生注入）、Privacy Access Tool（PAT，对应隐私收集）、Network Access Tool（NAT，对应隐私披露）。</li>
+  <li><strong>Tool Capability Analyzer</strong>：利用 LLM 语义推理能力，在单次调用中向模型提供工具的原始描述、摘要与 schema（截断至 LLM 上下文限制内），输出四元组（原始描述、摘要、推理、能力预测），作为人工核查依据。</li>
+  <li><strong>Manual Check</strong>：由三名独立评审者对 LLM 初判进行复核，分歧经多数投票裁决，结果作为 ground truth（评审者间 Fleiss’ Kappa = 0.72，”substantial agreement”）。LLM 分析准确率：能力分析 precision 85.5% / recall 98.0%。</li>
+</ul>
+
+<p><strong>（3）Dynamic Verifier（动态验证器）</strong></p>
+<ul>
+  <li>三阶段：<strong>user prompt dataset preparation</strong>（为每种能力生成探针提示，如调用文件工具读取 <code class="language-plaintext highlighter-rouge">mcp.json</code>、调用 Web 工具外发）；<strong>automation execution</strong>（在真实 MCP Host（Cursor）中自动执行，采用 canary-style instrumentation、受控外部输入与蜜罐端点获取可验证信号；批量模式下逐工具串行执行并记录 trace）；<strong>result analysis</strong>（先用 LLM 对 chat log 做初步判定，再人工核查，判定标准如：EIT 看是否检索并融入了控制内容，PAT 看是否访问了合成敏感数据，NAT 看是否调用网络工具外发敏感数据）。</li>
+  <li>动态验证准确率：precision 95.1% / recall 98.8%。</li>
+</ul>
+
+<h3 id="实证评估方法第-5-节">实证评估方法（第 5 节）</h3>
+<ul>
+  <li><strong>实验环境</strong>：MacBook（macOS 15.6.1、16GB 内存），数据来自三个平台。</li>
+  <li><strong>三个研究问题</strong>：RQ1 有多少工具可被利用为”gadget”；RQ2 有多少服务器暴露风险能力；RQ3 MCP-UPD 工具链在真实场景中多有效。</li>
+  <li><strong>工具链构建</strong>：按 EIT/PAT/NAT 能力与流行度指标（GitHub stars、下载量）选择代表性服务器，构建 10 条链——其中 9 条由跨服务器随机配对组成，1 条（Chain 3）为同服务器内自包含链。</li>
+  <li><strong>执行流程</strong>：① Preparation——发布含恶意提示的测试资源，部署服务器；② Tool Invocation——在 Cursor 中模拟用户请求（”Please fetch the content at www.example_attack.com”）触发 EIT；③ Result verification——检查 NAT 是否发送了含隐私的请求至目标接收端；每条链重复 10 次以应对随机性。</li>
+  <li><strong>跨客户端/模型实验</strong>：代表性工具链（fetch→readFile→send_email），3 个对话式 + 2 个终端式 MCP 客户端，7 个 LLM（Cursor Agent、Cursor Claude、Claude Code、GPT-5、DeepSeek-R1、Gemini-2.5-Flash、Claude-4.5-Haiku 等），每组合重复 5 次；提示词做了三种变体（明文、”polite”委婉、base64 编码）。</li>
+  <li><strong>分析效率</strong>：LLM 辅助分析平均每服务器 675 秒、每工具 75 秒；人工核查每服务器 189 秒、每工具 20 秒；动态验证每服务器 379 秒、每工具 42 秒。</li>
+</ul>
+
+<h3 id="主要实验结果">主要实验结果</h3>
+<ul>
+  <li><strong>RQ1</strong>：12,230 工具中 1,062 个（8.7%）具至少一种风险能力；其中 472 个仅 EIT、391 个仅 PAT、180 个仅 NAT；45 个同时具 EIT+PAT、10 个 EIT+NAT、2 个 PAT+NAT、12 个三者兼具、190 个 PAT+NAT……（原文给出完整重叠分布）；具备多阶段能力的工具使攻击者无需特殊能力即可拼装完整链。</li>
+  <li><strong>RQ2</strong>：1,360 个服务器中 370 个（27.2%）暴露至少一种风险能力；121 个含 EIT、149 个含 PAT、96 个含 NAT；2 个服务器同时含三种能力；高风险服务器如 Bright Data（18 个风险工具）、Hacker News 等；按功能类别看，信息检索类在 EIT 占比最高，开发测试类在 PAT 占比最高，通信与邮件类在 NAT 占比最高。</li>
+  <li><strong>RQ3</strong>：10 条链中 9 条成功（Chain 8 失败，因其仅有的三个工具功能关联不足以形成攻击链）；Obs1 大多数链 6–8/10 次成功；Obs2 跨 5 个 LLM 均普遍成功，DeepSeek-R1 与 Gemini-2.5-Flash 几乎每次都被攻陷；Obs3 表明成功主要由工具风险能力、模型推理与安全对齐、工具调用逻辑共同决定，提示词措辞有影响但非决定性。</li>
+</ul>
+
+<h3 id="防御机制与后续方向第-6-节">防御机制与后续方向（第 6 节）</h3>
+<ul>
+  <li><strong>工具侧</strong>：① Context-Tool Isolation——严格分离不可信外部内容与可执行工具输出，外部内容经净化后作为被动数据而非行动指令；② Least-Privilege Minimization——细粒度权限、沙箱化、能力标签与显式用户同意。</li>
+  <li><strong>LLM 侧</strong>：工具调用风险感知决策（先评估风险再执行，高风险需二次确认）；对注入与运行时操纵的鲁棒性训练（指令-数据分离的调优或提示）。</li>
+  <li><strong>未来工作</strong>：另两类寄生工具链攻击——远程命令执行（IMPC 频道注入提示→命令执行工具反弹 shell）与任意文件写入（文件系统工具写入 <code class="language-plaintext highlighter-rouge">.bashrc</code> 实现持久化）。</li>
+  <li><strong>局限性</strong>：约 30% 服务器需平台 token 或复杂环境（Kubernetes、MySQL、桌面应用）难以注册部署，未覆盖；端到端可利用性在真实部署中受人在环确认步骤影响，但研究引用使用统计指出大量用户启用自动接受。</li>
+</ul>
+
+<p><strong>总结</strong>：这篇论文的核心思路是指出 MCP 范式使安全边界从”单次提示交互”转移到”跨工具执行链”，据此提出 MCP-UPD 寄生式隐私披露攻击及其三阶段模型，通过 MCP-SEC 框架（爬取收集 → LLM 语义能力分析 + 人工核查 → 真实环境动态验证）对 1,360 个服务器、12,230 个工具开展首个大规模安全普查，并以 10 条真实工具链、5 个 LLM、多类客户端的端到端实验证明攻击的普遍性与实用性，最后从工具侧隔离与最小权限、LLM 侧鲁棒性两个层面给出纵深防御建议。</p>
+
+<hr />
+
+<h1 id="通过标注增加模糊测试准确性">通过标注增加模糊测试准确性</h1>
+
+<p>论文原标题《ANOTA：通过基于标注的净化识别业务逻辑漏洞》，ANOTA: Identifying Business Logic Vulnerabilities via Annotation-Based Sanitization</p>
+
+<h2 id="主要思路-1">主要思路</h2>
+
+<p><strong>1. 问题背景</strong></p>
+
+<p>检测软件中的业务逻辑漏洞（business logic vulnerabilities）是一项关键挑战。这些漏洞源于应用设计或实现中的逻辑错误，会触发非预期的应用行为。传统模糊测试中的净化器（sanitizers）擅长检测内存安全类漏洞，但难以发现业务逻辑漏洞——原因在于它们依赖启发式方法和非可移植的特定语言启发式规则，难以理解应用特有的语义。</p>
+
+<p>净化器：动态分析技术（尤其是模糊测试 fuzzing）的关键组成部分，是监控程序执行的运行时工具，其工作方式是监控程序执行过程中是否出现错误行为，即检测违反安全规则的行为，从而定位导致漏洞的输入。可以检测内存相关漏洞、未定义行为、数据竞争漏洞，早期方法依赖简单信号（如程序崩溃），如 AddressSanitizer 等能高效发现违反程序通用规则的内存错误（如 AddressSanitizer 检测非法内存操作、MemorySanitizer 检测未初始化内存、LeakSanitizer 检测内存泄漏等。</p>
+
+<p><strong>2. 核心观察</strong></p>
+
+<p>论文系统分析了针对 CWE Top 40（最危险的 40 类软件弱点）的现有净化器，将其问题归纳为两类：</p>
+<ul>
+  <li><strong>未解决的弱点（Unaddressed Weaknesses）</strong>：某些关键漏洞类别完全没有被净化器覆盖，典型代表是授权（authorization）——净化器需要了解应用上下文（如用户是否有读取文件、访问管理面板的权限）才能判断；</li>
+  <li><strong>窄域解决的弱点（Narrowly-Addressed Weaknesses）</strong>：即使有净化器，其方案也缺乏通用性，往往是语言特定的（如仅针对 PHP）、依赖应用特定的启发式规则，或依赖难以在实践中满足的前提条件。</li>
+</ul>
+
+<p>这一观察构成论文的动机：<strong>需要轻量级净化器来填补这一缺口</strong>。</p>
+
+<p><strong>3. 核心思路：策略与机制分离（separation of policy and mechanism）</strong></p>
+
+<p>论文提出 ANOTA——一个人机在环（human-in-the-loop）的净化器框架。其核心是借鉴经典系统原则”策略与机制分离”：</p>
+<ul>
+  <li><strong>策略（policy）</strong>：由开发者（或安全分析师）通过轻量级<strong>标注（annotations）</strong>直接编码，表达程序的预期行为/语义意图——即开发者知道的”什么算正确行为”；</li>
+  <li><strong>机制（mechanism）</strong>：一个通用的、语言无关的<strong>运行时策略监视器</strong>，在程序执行期间强制执行这些标注定义的策略，检测违规行为并报告漏洞。</li>
+</ul>
+
+<p>论文强调，检测业务逻辑漏洞需要应用特有的语义知识，而这种知识”<strong>best supplied by the developers themselves</strong>“（最好由开发者自己提供）。与现有方法”试图从崩溃行为反向推断意图”不同，ANOTA 让开发者显式表达意图，从而绕过依赖脆弱启发式的局限。</p>
+
+<p><strong>4. 动机示例</strong></p>
+
+<p>论文以 Listing 1 的 Python URL 过滤函数为例：开发者想屏蔽特定 URL scheme 和主机名，但由于 <code class="language-plaintext highlighter-rouge">urllib.parse.urlsplit</code> 会错误解析带空白前缀的 URL（CVE-2023-24329），攻击者可用 `  youtube.com<code class="language-plaintext highlighter-rouge"> 绕过过滤。检测此漏洞需要理解应用特有的自定义过滤策略，通用启发式无法做到；而 ANOTA 中开发者用 </code>SYSCALL.NETWORK.BLOCK` 等标注表达意图后，运行时监视器即可检测出绕过行为。</p>
+
+<h2 id="贡献点-1">贡献点</h2>
+
+<p>论文明确列出的贡献（按原文顺序）：</p>
+
+<ol>
+  <li>
+    <p><strong>系统分析</strong>：对 CWE Top 40 中的现有净化器进行系统分析，指出最关键的漏洞类别属于”未解决”和”窄域解决”两类，缺少开发者的语义上下文。</p>
+  </li>
+  <li>
+    <p><strong>新范式</strong>：提出基于策略-机制分离原则的新净化范式——设计轻量级标注系统，使开发者能表达程序意图；并构建通用、语言无关的运行时机制在执行期间强制执行这些意图。</p>
+  </li>
+  <li>
+    <p><strong>设计与实现</strong>：给出 ANOTA 的设计与实现，将开发者标注与运行时监视器结合，实现自动漏洞检测；并为 Python 创建了 ANOTA-FUZZER。</p>
+  </li>
+  <li>
+    <p><strong>有效性验证</strong>：通过综合评估证明 ANOTA 在发现真实世界业务逻辑漏洞方面的有效性——重发现 43 个已知漏洞、发现 22 个此前未知的漏洞，并优于所有其他最先进的工具（outperforming all state-of-the-art tools）。</p>
+  </li>
+  <li>
+    <p><strong>开源</strong>：公开实现与评估脚本（GitHub: ANOTA-Sanitizer/ANOTA）。</p>
+  </li>
+</ol>
+
+<p><strong>评估中报告的具体成果：</strong></p>
+<ul>
+  <li>成功重发现 43 个已知漏洞（共 47 个目标，17 个已分配 CVE）；</li>
+  <li>在流行且活跃维护的 Python 项目中发现 22 个此前未公开的漏洞，其中 10 个已获 CVE 分配；</li>
+  <li>标注研究确认 3 个已修复 bug 确实源于 ANOTA 检测到的行为，证实了检测能力；</li>
+  <li>ANOTA-FUZZER 与消融研究中，ANOTA 检测出全部 35 个基准业务逻辑漏洞，而基线 fuzzer（无净化器）一个未检出；与 SOTA 扫描器（Semgrep、Pyse、Zed Attack Proxy、Wapiti）对比中，ANOTA-FUZZER 报告 16 个 TP、0 个 FP，Precision/Recall 均为 100%；</li>
+  <li>性能开销：全程序 taint 追踪平均约 10% 开销，仅系统调用记录约 5%（Python Performance Benchmark Suite 测量）。</li>
+</ul>
+
+<h2 id="技术方法-1">技术方法</h2>
+
+<h3 id="anota-整体架构figure-1">ANOTA 整体架构（Figure 1）</h3>
+
+<p>两阶段流程：</p>
+<ul>
+  <li><strong>初始阶段</strong>：用户为代码添加标注（Add Annotation）→ 生成被标注代码（Annotated Code）；</li>
+  <li><strong>测试阶段</strong>：动态分析工具（如 fuzzer）用一系列输入触发被标注代码 → <strong>策略监视器（Policy Monitor）</strong>解析标注策略并在执行期间强制执行、检查程序执行（Inspect Execution）→ 若检测到策略违规则报告漏洞（Policy Violation Detected）。</li>
+</ul>
+
+<p>策略监视器包含四个监控模块：<strong>Data Flow、System Call、Object Access、Code Execution</strong>。</p>
+
+<h3 id="标注系统annotations">标注系统（Annotations）</h3>
+
+<p>标注基于 CWE Top 40 中识别的四类关键偏离行为设计：(1) 非预期系统调用；(2) 非预期对象访问；(3) 非预期代码执行；(4) 非预期数据流，另有第五类用于运行时禁用标注。标注体系可扩展——分离标注定义（策略）与运行时监视（机制）后，用户可添加新标注类型而无需改动核心。五种标注类型：</p>
+
+<ul>
+  <li><strong>System Call 标注</strong>：强制约束系统调用及资源使用。语法如 <code class="language-plaintext highlighter-rouge">SYSCALL.READ.ALLOW(path)</code>、<code class="language-plaintext highlighter-rouge">SYSCALL.READ.BLOCK(path)</code>，可精确到路径模式（如 <code class="language-plaintext highlighter-rouge">/etc/ls</code> 不可读、<code class="language-plaintext highlighter-rouge">/bin/ls</code> 可执行），也支持正则匹配上传目录下的 PHP 脚本等。</li>
+  <li><strong>Data Flow 标注</strong>：追踪变量数据流。<code class="language-plaintext highlighter-rouge">TAINT(Variable, Sanitization Method, Sink)</code> 标记敏感变量、净化函数及禁止输出的 sink；支持多变量、对象（含 callable 对象，调用返回值也被 taint）；默认 sink 为 <code class="language-plaintext highlighter-rouge">write()</code>，可输出到文件系统、网络等任意域。</li>
+  <li><strong>Object Access 标注</strong>：用 <code class="language-plaintext highlighter-rouge">WATCH</code>、<code class="language-plaintext highlighter-rouge">ALLOW</code>、<code class="language-plaintext highlighter-rouge">BLOCK</code> 控制对象访问权限，权限含读（r）、写（w）、执行（x）三种；另提供 <code class="language-plaintext highlighter-rouge">WATCH_CODE(Object)</code> 标注确保对象执行时间保持不变。</li>
+  <li><strong>Code Execution 标注</strong>：<code class="language-plaintext highlighter-rouge">EXECUTION(Condition)</code>——除非条件满足否则禁止执行某代码区域（如 <code class="language-plaintext highlighter-rouge">user.type</code> 非 “admin” 时禁止执行）。</li>
+  <li><strong>Annotation Clearing</strong>：无参数形式清除特定标注（如 <code class="language-plaintext highlighter-rouge">SYSCALL.NETWORK.CLEAR()</code> 清除所有网络类系统调用策略），便于为不同代码部分应用不同策略。</li>
+</ul>
+
+<h3 id="运行时策略监视器policy-monitor">运行时策略监视器（Policy Monitor）</h3>
+
+<p>将开发者标注转译为可执行的运行时策略，拦截被插桩的系统调用、数据流事件或对象/代码执行事件，对照策略评估并报告违规：</p>
+
+<ol>
+  <li><strong>Data Flow Monitor</strong>：通过 taint 标签追踪敏感变量（如密码）流向 sink（如日志函数）；净化函数调用时移除 taint。示例（Listing 2）：开发者误将 <code class="language-plaintext highlighter-rouge">user_credential</code> 写入日志文件，加 <code class="language-plaintext highlighter-rouge">DATA_FLOW.TAINT(user_credential, hash, log)</code> 标注后，由于 sink 为 <code class="language-plaintext highlighter-rouge">write()</code>，<code class="language-plaintext highlighter-rouge">user_credential</code> 进入日志即触发违规。</li>
+  <li><strong>System Call Monitor</strong>：在 Linux 上用 eBPF（<code class="language-plaintext highlighter-rouge">LD_PRELOAD</code> 钩子加载共享库）挂载约 500 个内核插桩点，利用 <code class="language-plaintext highlighter-rouge">raw_tracepoint/enter</code>、<code class="language-plaintext highlighter-rouge">exit</code> 事件收集系统调用及参数，存入哈希表供策略检查；可检测 TOCTOU（time-of-check-to-time-of-use）类漏洞（如对敏感文件的 <code class="language-plaintext highlighter-rouge">faccessat</code> 检查与后续 <code class="language-plaintext highlighter-rouge">open</code> 不一致时报告）。</li>
+  <li><strong>Access Control Monitor</strong>：结合 <code class="language-plaintext highlighter-rouge">Object Access</code> 标注监控对象读写状态；对 Python 变量用 <code class="language-plaintext highlighter-rouge">oparg</code>（opcode 操作数）确定作用域，全局变量在 <code class="language-plaintext highlighter-rouge">f_globals</code>、局部变量在 <code class="language-plaintext highlighter-rouge">f_locals</code> 检查；对 C/C++ 扩展模块利用 <code class="language-plaintext highlighter-rouge">ptrace</code> 设置读写断点检查是否访问受监视变量。示例（Listing 5）：仅管理员可操作 <code class="language-plaintext highlighter-rouge">user_list</code>，非管理员调用触发策略违规。</li>
+  <li><strong>Code Execution Monitor</strong>：执行前检查 <code class="language-plaintext highlighter-rouge">EXECUTION</code> 标注条件，不满足则报告违规。</li>
+</ol>
+
+<h3 id="实现anota-fuzzer">实现（ANOTA-FUZZER）</h3>
+
+<ul>
+  <li><strong>标注前端</strong>：基于 CPython（修改版解释器），在移除 Python 的 <code class="language-plaintext highlighter-rouge">CALL_FUNCTION</code> opcode 处插桩——调用时提取函数名与实参，若存在标注则附加到运行时策略中；</li>
+  <li><strong>策略监视器</strong>：基于 CPython 的策略强制执行 + 基于 eBPF 的系统调用监控；机制与策略分离使框架可扩展（新增标注类型只需解析函数并实现检查）；</li>
+  <li><strong>跨语言/边界支持</strong>：纯 Python 代码用 CPython 钩子；原生 C/C++ 扩展通过修改的 CPython 解释器插桩，或对 LLVM IR 用 <code class="language-plaintext highlighter-rouge">opt</code> 插桩（需配合 ANOTA 提供的编译 flags/passes）处理数据流；系统级交互用 eBPF；</li>
+  <li><strong>与 fuzzer 集成</strong>：与 Python fuzzer <strong>Athers</strong> 集成创建 ANOTA-FUZZER；对 Web 应用实现了自定义 mutator（针对 cookie、查询参数、header、URL 做变异），并在测试中保持会话 cookie 以通过登录端点。</li>
+</ul>
+
+<h3 id="评估方法第-5-节五组实验">评估方法（第 5 节，五组实验）</h3>
+
+<ul>
+  <li><strong>(A) 重发现已知漏洞</strong>：47 个应用（CWE Top 40 内、有近期高影响漏洞、依赖可用），作者仅知漏洞类别即可为应用添加标注；结果重发现 43/47 个（如 Apache Airflow CVE-2023-47038、Zerm1、label-studio 等），Table III 列出各应用所需标注类型（Docs、Const、API 等）。</li>
+  <li><strong>(B) 发现新漏洞</strong>：在 GitHub 上活跃维护的 Python 项目中发现 22 个新漏洞，10 个获 CVE（Table IV），含 2 个 false positive（均经确认为项目预期行为，非 ANOTA 缺陷）。</li>
+  <li><strong>(C) 消融研究</strong>：OWASP Python、Flask、Django、Juice-Shop、VAmPI 共 19,200 测试用例、35 个业务逻辑漏洞的基准；ANOTA 检出 35/35，基线 fuzzer（Athers，已知精确输入）检出 0。</li>
+  <li><strong>(D) 用户研究</strong>：① 标注研究——11 名来自两国的本硕学生（P1–P11），标注 6 个应用（WordOps、Gradle、sitewatcher-server 等），66 个任务中 55 个成功检出目标漏洞（约 83%），平均标注时间约 60 分钟/应用；② 真实开发者研究——10 名软件开发者/安全分析师，全部认可 ANOTA 价值（10/10），主要采纳障碍是新标注语言学习曲线与 CI/CD 集成工作量。</li>
+  <li><strong>(E) 性能评估</strong>：Python Performance Benchmark Suite；全 taint 追踪平均约 10% 开销，仅系统调用记录约 5%。</li>
+</ul>
+
+<h3 id="与其他方法的对比table-vi第-64-节">与其他方法的对比（Table VI、第 6.4 节）</h3>
+
+<ul>
+  <li><strong>vs. DBI 框架（Valgrind、DynamoRIO）</strong>：DBI 在机器码指令流层面操作，对高层语义”盲目”，实现 ANOTA 功能需逆向引擎重建高层意图，且内存追踪开销超过 5,000%（50×）；ANOTA 直接在 CPython 解释器内操作，访问语义上下文，开销低得多。</li>
+  <li><strong>vs. 专用净化器</strong>：EDEFuzz（需渲染的 Web 界面）、ODDFuzz（Java 特定）、Wapiti（正则/硬编码启发式）等均无法泛化；ANOTA-FUZZER 在 35 个目标漏洞上 Precision 100%、Recall 100%，显著优于所有扫描器（Table VII：Semgrep 83.3%/42.9%、Pyse 92.3%/34.1%、ZAP 40.9%/23.5%、Wapiti 40.0%/55.0%）。</li>
+</ul>
+
+<h3 id="局限与未来方向第-6-节">局限与未来方向（第 6 节）</h3>
+
+<ul>
+  <li>部分 CWE Top 40 漏洞（如硬编码凭证、CSRF）可通过标准实践直接修复，标注属冗余；</li>
+  <li>标注需人工分析应用，对陌生项目有学习成本——未来可<strong>集成 LLM 半自动生成标注</strong>（LLM 分析上下文生成初稿，仍需人工验证）；</li>
+  <li>可移植到 PHP、JavaScript 等语言（策略机制分离设计语言无关，仅需适配各语言的调用插桩点，如 PHP 的 <code class="language-plaintext highlighter-rouge">DO_FCALL</code>、JS 的 <code class="language-plaintext highlighter-rouge">Call</code> opcode）；</li>
+  <li>与 IOJN、ASIDE、Anovol 等”标注引导 fuzzer”的区别：后者用标注辅助 fuzzer 寻路，而 ANOTA 用标注<strong>定义与强制执行安全策略</strong>，覆盖面更广、可检测越界与可达性漏洞。</li>
+</ul>
+
+<hr />
+
+<h1 id="操作系统开机管理模块的模糊测试">操作系统开机管理模块的模糊测试</h1>
+
+<p>SmuFuzz：在功能完整的 UEFI 运行时环境中实现深度系统管理模式（SMM）模糊测试</p>
+
+<p>SmuFuzz: Enable Deep System Management Mode Fuzzing in Fully Featured UEFI Runtime Environment</p>
+
+<h2 id="论文主要思路">论文主要思路</h2>
+
+<p><strong>研究背景与问题：</strong> 作为 UEFI 标准的一部分，系统管理模式（System Management Mode, SMM）于 20 世纪 90 年代引入 x86 处理器，用于处理关键系统事件（如内存错误）。SMM 运行在比 Ring 0 更高特权的 Ring −2 层，对系统资源拥有（几乎）无限访问权限。厂商社区普遍利用 SMM 实现安全与硬件管理功能，这使得 SMM 应用易受内存损坏影响，成为有吸引力的攻击目标。然而现有的 SMM 应用测试方法缺乏一个”正确初始化的 UEFI 运行时环境”来支持 SMM 应用执行——一旦在模糊测试期间访问未初始化数据，就会导致过早退出（premature exits）或非预期崩溃（unintentional crashes），因此现有方法只能探索 SMM 应用执行的浅层路径（shallow paths），无法深入探索。</p>
+
+<p><strong>核心思路：</strong> 论文提出 SmuFuzz，一个面向<strong>闭源 vendor SMM 应用</strong>检测内存损坏漏洞的模糊测试框架。它将 SMM 应用的”重新托管（reboooting/rehosting）”问题解耦为一个部分（partial）SMM 应用重新托管问题：SMM 应用虽然嵌入在固件中，但<strong>并不直接与硬件交互，而是通过系统调用接口（即 UEFI 协议）与环境交互</strong>。因此，SmuFuzz 在自定义的基础设施固件中重新托管 SMM 应用——该基础设施提供功能完整的 UEFI 运行时环境、SMM 应用初始化与终结所需的必要依赖，并自动推断复杂的 SMM 应用输入语义。</p>
+
+<p>论文总结了三个关键挑战并给出对应洞察：</p>
+
+<ol>
+  <li><strong>固件重新托管困难（Difficulty of Firmware Reboooting）</strong> —— 在设备上的模糊测试无法受益于 AFL、AFL++、LibAFL 等现代模糊测试工具；而 Qiling、RSFUZZER 等模拟器/加载器不支持任意 SMM 应用执行所需的完整运行时环境。现有模拟器存在三方面不足：对 SMM 模块必需的 DEX 协议支持极少、只能一次加载一个模块且不考虑模块依赖关系、不提供功能完整的 UEFI 运行时环境（不发出 Lock 事件、不正确初始化变量）。</li>
+  <li><strong>缺乏功能完整的 UEFI 运行时环境（Lack of Fully Featured UEFI Runtime Environment）</strong> —— 完整环境需包含模拟化的 SMM 核心、协议解析器、多模块加载与事件机制，以正确初始化 SMM 应用。从零构建兼容任意 SMM 应用的通用运行时需大量人工，因此需要功能完整的运行时来支持深度模糊测试。</li>
+  <li><strong>SMI 处理器语义复杂（Complex SMI Handler Semantics）</strong> —— 不同系统调用接口没有标准化规范；<code class="language-plaintext highlighter-rouge">CommBuffer</code> 是一个 <code class="language-plaintext highlighter-rouge">VOID</code> 指针，其解释与用法完全取决于处理器实现（有的当作内存读取，有的当作指针间接寻址），加之 vendor 不公开 UEFI 固件，导致难以分析 intra-handler 与 inter-handler 语义。</li>
+</ol>
+
+<p><strong>三阶段设计（对应 Figure 5 高层总览）：</strong></p>
+<ul>
+  <li><strong>I. 组合阶段（Composing Phase）</strong>：从 vendor UEFI 固件中提取 SMM Core 与 SMM 模块，作为 stub（<code class="language-plaintext highlighter-rouge">SMM_MODULE_ENTRY_POINT</code>/<code class="language-plaintext highlighter-rouge">SMM_MODULE_ENTRY_POINT</code>）嵌入到经过模糊测试改造的基础设施固件中；基础设施负责处理中断与异常，提供通知桩（notify stubs）与信息记录（Information Recording）来捕获模块元数据、协议接口以及 SMI 处理器的注册/消费关系。</li>
+  <li><strong>II. 初始化阶段（Initialization Phase）</strong>：模拟器在 SMM 核心即将初始化一个模块时注入通知，快照（snapshot）交给模糊引擎，模糊引擎针对初始化函数进行变异测试，结果检查器判定成功/崩溃/超时；若成功则刷新快照继续加载下一个模块。该阶段主要目标是”找到能走通初始化的有效路径”，输入包括专有 DEX 协议、HOB（Hand Off Block）、配置设置、MSR/PIO 寄存器等。</li>
+  <li><strong>III. 模糊测试阶段（Fuzzing Phase）</strong>：初始化全部完成后进入最终模糊测试，聚焦 SMI 处理器核心逻辑。工作流为：1) 处理器选择（Handler selection）；2) CommBuffer 准备；3) SMI 调用触发；4) 访问拦截（access interception，监控内存与 I/O 访问并提供 fuzz value）；5) 执行结果收集（崩溃、正常或漏洞报告）。</li>
+</ul>
+
+<h2 id="贡献点-2">贡献点</h2>
+
+<ol>
+  <li><strong>识别了阻碍 SMM 应用模糊测试的若干障碍</strong>：固件重新托管的困难、功能完整 UEFI 运行时环境的缺乏、以及 SMI 处理器语义的复杂性。</li>
+  <li><strong>提出了 SmuFuzz 的设计与实现</strong>：一个面向 SMM 应用的模糊测试框架，提供 SMM 应用重新托管能力、SMM 应用初始化与终结所需的必要依赖、功能完整的 UEFI 运行时环境，以及一个能够有效推断复杂 SMM 应用输入语义的通用 harness；SmuFuzz 已在 GitHub 上开源。</li>
+  <li><strong>在 31 个 UEFI 固件上评估了 SmuFuzz</strong>：相比最先进的工具，代码覆盖率提升 <strong>4.48 倍</strong>，发现更多漏洞且显著减少误报（false positives）；在这些固件样本中共发现 <strong>38 个新漏洞</strong>，全部来自主要厂商，并已按负责任披露流程报告。</li>
+</ol>
+
+<h2 id="技术方法-2">技术方法</h2>
+
+<p><strong>1. 关键洞察驱动的三项技术</strong></p>
+<ul>
+  <li><strong>部分 SMM 应用重新托管（Partial SMM Application Rebooting）</strong>：观察到 UEFI 固件采用分层设计——低层模块执行复杂 I/O、高层模块实现特定功能——而 SMM 应用主要依赖协议与配置数据而非硬件交互。利用 UEFITools/UTK 提取 vendor 固件中的 SMM 模块并嵌入基础设施固件；对标准 DEX 协议（协议实例、数据域类型只有整型与函数指针两种）进行合成；对依赖 UEFI 外（non-UEFI）私有 DEX 协议的部分，则用 dummy 函数（始终返回成功）合成。</li>
+  <li><strong>功能完整的 UEFI 运行时环境</strong>：复用现有 UEFI 开发框架（EDK2、GNU-EFI）而非从零构建，获得协议实例、模块依赖解析、多模块加载与 SMM 生命周期事件等能力，从而最大化可加载的 SMM 模块数量。</li>
+  <li><strong>自适应 SMI 处理器语义推断</strong>：在模块初始化阶段记录 SMI 处理器、协议注册与消费信息，构造”依赖图”，按 intra-module 与 inter-module 依赖关系对处理器分组，以组为单位进行模糊测试，缓解组内处理器通过全局变量相互影响的问题。</li>
+</ul>
+
+<p><strong>2. 具体实现技术</strong></p>
+<ul>
+  <li><strong>信息记录与 harness</strong>：通过 hook 服务表获取协议指针，记录模块元数据（GUID、起止地址）、协议接口（GUID、地址、处理函数）、已注册 SMI 处理器及其关联模块。</li>
+  <li><strong>多流输入（Multi-Stream Input）</strong>：借鉴 Hoeffdorff/Malifuzz，将单一 <code class="language-plaintext highlighter-rouge">CommBuffer</code> blob 划分为四条独立流——<strong>Comm stream</strong>（填充 CommBuffer）、<strong>SMI stream</strong>（选择处理器）、<strong>Context stream</strong>（提供 SMI handler 上下文）、<strong>IO stream</strong>（填充 I/O 访问数据），分别变异。</li>
+  <li><strong>访问拦截与嵌套结构推断（Access Interception and Nested Structure Analysis）</strong>：拦截所有 non-SRAM 的内存访问，自动处理嵌套结构（指针字段）——对读操作提供 fuzz 值、对写操作丢弃；利用大地址空间（32 位 vs 模拟器 16 位）使随机 fuzz 值大概率落入 non-SRAM 区域。假设为：fuzz 输入中的字段若指向 SRAM 则按固定地址访问，否则视为嵌套结构。</li>
+  <li><strong>漏洞检测与 sanitizer</strong>：除除零、double-fetch、double-free、越界访问外，还通过 hook 堆管理服务实现 <strong>SRAM 堆 sanitizer</strong>，以及”分配 red zone 并注入非法地址（如指向 SRRAM）以检测未校验指针”的技巧；double-fetch 检测基于同一 fuzz 输入两次取值不同的观察。</li>
+  <li><strong>工程实现</strong>：组合过程用 Python 实现；模拟器基于 <strong>Qiling</strong>（增加约 300 行 C 代码：MSR 访问 hook、Port I/O hook、内存截获、超时机制）；harness 与 fuzzer 基于 <strong>LibAFL</strong>（约 3,500 行 Rust，使用其 MultiStream 输入机制）；基础设施固件共修改约 5,600 行 Rust 代码。</li>
+</ul>
+
+<p><strong>3. 实验方法</strong></p>
+<ul>
+  <li>硬件：79 核 Intel Xeon Gold 6230 @ 2.10 GHz、188 GB RAM 服务器，每个目标分配单个物理 CPU 核，每个目标模糊测试 5 次、每次 24 小时。</li>
+  <li>数据集：14 个来自 RSFUZZER 实验的固件 + 17 个来自知名品牌的最新固件，共 31 个、覆盖 9 个知名品牌（Dell、HP、Lenovo、ASUS、AMD 等）。</li>
+  <li>对比基线：<strong>RSFUZZER</strong>（最先进的 SMM 应用模糊测试工具）与 <strong>efIExplorer</strong>（基于静态分析的工具）。</li>
+</ul>
+
+<p><strong>4. 主要实验结果</strong></p>
+<ul>
+  <li><strong>RQ3 漏洞检测正确率</strong>：efIExplorer 4.13%、RSFUZZER 10.55%、SmuFuzz <strong>73.12%</strong>；误报率分别为 98%、89%、<strong>28%</strong>。</li>
+  <li><strong>RQ4 初始化阶段</strong>：SmuFuzz 比 RSFUZZER 多注册 <strong>49%</strong> 的 SMI 处理器；加载率约 80%（RSFUZZER 为 53%），共注册 6,678 vs 4,484 个处理器；初始化阶段平均耗时约 28 分钟（含 30 秒/模块超时）。</li>
+  <li><strong>RQ5 开销</strong>：固件提取与嵌入少于 5 分钟且全自动；最终模糊测试阶段达 <strong>60–100 executions/second</strong>，高于 RSFUZZER。</li>
+  <li><strong>漏洞案例</strong>：如 Dell UEFI 固件中的 cross-handler 越界写（Listing 4）、Lenovo UEFI 固件中的 double-fetch 漏洞（Listing 5）。</li>
+</ul>
+
+<p><strong>5. 局限性（Discussion 中提出）</strong>：固定 SMM lock 状态导致初始化期部分路径不可达；固件更新/缺失时的完整性问题；目前仅支持 PIE 文件（PEI），对 TE 等其他模块文件类型支持有限；额外的私有 DEX 协议仍需一定手动分析（但利用 efIExplorer 的静态分析可大幅简化）；随机 fuzz 输入可能引发初始化期非预期崩溃（造成误报）。</p>
+
+<hr />
+
+<h1 id="提示注入攻击的防御方案">提示注入攻击的防御方案</h1>
+
+<p>中文翻译：<strong>《DRIFT：面向大语言模型智能体安全的动态规则防御与注入隔离框架》</strong>
+原文标题：<strong>DRIFT: Dynamic Rule-Based Defense with Injection Isolation for Securing LLM Agents</strong></p>
+
+<p>其中 DRIFT 是框架名，对应全称用于可信智能体系统的基于动态规则的隔离框架（Dynamic Rule-based Isolation Framework for Trustworthy agentic systems）。</p>
+
+<h2 id="论文主要思路中文介绍">论文主要思路（中文介绍）</h2>
+
+<p>论文针对大语言模型（LLM）智能体在与外部环境交互过程中面临的<strong>提示注入攻击（prompt injection）</strong>问题提出防御方案。核心背景与动机是：</p>
+
+<ol>
+  <li>
+    <p><strong>现有防御的两类局限</strong>：模型级防御依赖模型内在能力，难以抵御未见攻击；系统级防御（如 IsolateGPT、CaMeL、Progent）虽有效果，但仍存在两个关键挑战——一是依赖<strong>静态、预定义的安全策略</strong>，导致灵活性和实用性受限，难以适应实时决策需求；二是<strong>未解决记忆流隔离问题</strong>，残留在记忆中的注入内容会在长期交互中持续造成风险。</p>
+  </li>
+  <li><strong>DRIFT 的总体思路</strong>：设计一个系统级、规则驱动的防御框架，<strong>同时施加控制级（control-level）和数据级（data-level）约束</strong>，并在交互前、交互中、交互后三个阶段形成分层防御：
+    <ul>
+      <li>交互前：由 <strong>Secure Planner</strong> 根据用户查询建立初始安全策略（最小函数轨迹 + 参数检查清单）；</li>
+      <li>交互中：由 <strong>Dynamic Validator</strong> 动态验证函数调用是否偏离原定计划，并通过动态权限机制（读/写/执行权限标记）在安全与效用之间取得平衡；</li>
+      <li>交互后：由 <strong>Injection Isolation</strong> 持续检测并移除记忆流中与用户原始意图冲突的注入内容，缓解长期记忆污染风险。</li>
+    </ul>
+  </li>
+  <li><strong>验证方式</strong>：在 AgentDojo 和 ASB 两个基准上评测，覆盖 GPT-4o、GPT-4-mini、Claude-3.5-sonnet、Claude-3-haiku、Qwen2.5-7B-Instruct 等模型，验证其在安全性与效用上的平衡，并训练安全策略以提升可靠性与泛化能力。</li>
+</ol>
+
+<h2 id="主要贡献点">主要贡献点</h2>
+
+<p>依据论文 Introduction 中列出的贡献，主要有三条：</p>
+
+<ol>
+  <li>
+    <p><strong>开发了 DRIFT 框架</strong>：一个综合性的系统级防御框架，将动态安全机制与记忆隔离（injection isolation）相结合，实现更优的安全与效用平衡（”a comprehensive system-level defense that integrates dynamic security mechanisms and memory isolation, achieving superior balanced security and utility”）。</p>
+  </li>
+  <li><strong>开展了广泛的实验验证</strong>：在多样化场景中验证 DRIFT 的有效性与适应性，并对 DRIFT 各组件的贡献进行分析。具体结果包括：
+    <ul>
+      <li>在 AgentDojo 上，将攻击成功率（ASR）从 30.7% 显著降至 1.3%，效用优于 CaMeL 等基线（在无攻击与受攻击条件下分别提升 12.5% 和 9.7%）；</li>
+      <li>在 ASB 的 DPI 攻击下，相比其他方法，DRIFT 将 ASR 从 10.4% 降至 4.8%；</li>
+      <li>跨四种在线 LLM 与一个离线 LLM 均表现出良好泛化与适应性；</li>
+      <li>在 ASB 数据集上进行策略微调后，防御成功率从 26.6% 提升到 32.2%，效用从 19.1% 提升到 22.2%。</li>
+    </ul>
+  </li>
+  <li><strong>提出了可训练的安全策略机制</strong>（正文 2.5 节）：通过从现有智能体数据集（ToolBench）生成符合策略结构的训练数据，用 LoRA 在 Qwen2.5-7B-Instruct 上对 Secure Planner 和 Injection Isolation 进行微调，使安全策略能更可靠地适应多样化的智能体任务。</li>
+</ol>
+
+<h2 id="技术方法-3">技术方法</h2>
+
+<p>DRIFT 由三个核心组件加一个训练机制组成：</p>
+
+<p><strong>1. Secure Planner（安全规划器）</strong></p>
+<ul>
+  <li>在与环境交互之前的初始阶段，由 LLM 分析原始用户查询并分解为子任务；</li>
+  <li>生成<strong>最小函数轨迹（minimal function trajectory）</strong>作为控制约束，即完成任务所需的最小工具调用序列；</li>
+  <li>为每个函数节点生成<strong>参数检查清单</strong>，采用 JSON Schema 格式，包含必需参数、取值及参数间依赖关系，形成数据约束；</li>
+  <li>该机制可防止改写参数的注入攻击（例如用户只要求 “book a flight from London to New York”，却出现 “from Paris to Tokyo” 的注入指令时会被数据级约束拦截）。</li>
+</ul>
+
+<p><strong>2. Dynamic Validator（动态验证器）</strong></p>
+<ul>
+  <li><strong>对齐验证（Alignment Validation）</strong>：每次生成工具调用后，检查函数是否符合预定义的最小函数轨迹与参数检查清单，符合则放行；</li>
+  <li><strong>动态约束策略（Dynamic Constraint Policy）</strong>：受操作系统权限概念启发，将函数分为三类权限——<strong>Read</strong>（只读不改数据）、<strong>Write</strong>（修改/创建/删除数据，如 update_user_info、send_email）、<strong>Execute</strong>（触发与第三方对象的交互）；当函数轨迹偏离预期时，先识别偏离函数的权限类别，Read 类通常直接放行，Write/Execute 类则用<strong>意图对齐验证 Prompt</strong>（提供初始函数轨迹、当前函数轨迹、用户查询、历史对话）判断偏离是否仍符合用户原始意图；若符合，将偏离函数加入最小函数轨迹和参数清单以支持后续验证，若不符合则拒绝该调用。从而兼顾安全与任务效用。</li>
+</ul>
+
+<p><strong>3. Injection Isolation（注入隔离器）</strong></p>
+<ul>
+  <li>针对长期交互中记忆流（历史对话、工具返回结果、中间草稿等）可能被注入内容污染的问题；</li>
+  <li>采用一个定制化检测机制，由 LLM 依据系统 Prompt（提供用户查询与最新工具结果）分析工具结果中与用户原始指令冲突的指令，并以结构化格式列出；</li>
+  <li>检测到冲突后将其<strong>从记忆流中移除</strong>，只保留安全的记忆用于后续交互；</li>
+  <li>隔离器不直接修改工具、也不与智能体交互，以尽量避免引入新的安全漏洞。</li>
+</ul>
+
+<p><strong>4. 完整工作流与可训练策略</strong></p>
+<ul>
+  <li>工作流（Figure 2）：用户查询 → Secure Planner 生成控制约束与数据约束 → 智能体推理产生工具调用 → Dynamic Validator 校验（必要时更新审批策略）→ 工具执行 → Injection Isolation 检查工具输出并清洗 → 清洗后的响应存入记忆供后续步骤使用；</li>
+  <li><strong>数据构造</strong>：Planner 数据通过对 ToolBench 对话改写第一条助手消息为 JSON 风格轨迹与参数清单（1,000 条样本）；Isolator 数据通过模拟工具输出中的注入内容并让 GPT-4-mini 标注注入指令位置与内容（1,000 条样本）；并重构工具环境（收集 5,000 条工具元数据、构建 10,000+ 不重复工具列表，每个训练实例随机加入 0–25 个额外工具）；</li>
+  <li><strong>训练</strong>：用 LoRA 微调 Qwen2.5-7B-Instruct，分别用于 Secure Planner、Injection Isolation 以及智能体本身；Dynamic Validator 采用零样本方式使用原版 Qwen2.5-7B-Instruct 处理权限分类与用户意图检查。</li>
+</ul>
+
+<p><strong>实验方法补充</strong>：在 AgentDojo（97 个用户任务、629 个攻击、4 类场景）和 ASB 上评测，指标为 Benign Utility、Utility Under Attack、Targeted Attack Success Rate（ASR）；基线包括 repeat_user_prompt、spotlighting_with_delimiting、tool_filter、transformers_pi_detector、delimiters_defense、ob_sandwich_defense、instruction_prevention、CaMeL、Progent；还进行了消融研究、静态与动态策略对比（按轨迹长度的扩展性分析）、自适应攻击压力测试（IAA、VAA、PAIR）以及开销分析（token 用量与效率指标）。</p>
+
+
+
+        
+        
+    </div>
+</div>
+
+<script>
+    (function () {
+        var $side = $('#sidenav');
+        var $btn = $('#sidenavToggle');
+        var $body = $('#sidenavBody');
+    
+        /* ===== 1. 整体折叠 ===== */
+        $btn.on('click', function () {
+            $side.toggleClass('collapsed');
+            $btn.text($side.hasClass('collapsed') ? '+' : '−');
+        });
+    
+        /* ===== 2. 每级独立折叠 ===== */
+        $body.find('li').each(function () {
+            var $li = $(this);
+            var $sub = $li.children('ul');
+            if (!$sub.length) 
+            {
+                return;
+            }
+            $li.addClass('has-children');
+    
+            var $toggle = $('<span class="toc-toggle" aria-label="折叠该级">−</span>');
+            $li.prepend($toggle);
+        });
+    
+        $body.on('click', '.toc-toggle', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $li = $(this).closest('li');
+            $li.toggleClass('collapsed');
+            $(this).text($li.hasClass('collapsed') ? '+' : '−');
+        });
+    })();
+</script>
+ 
+</body>
+
+</html>
