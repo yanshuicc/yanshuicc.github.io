@@ -69,7 +69,7 @@
             <button class="sidenav-toggle" id="sidenavToggle" aria-label="折叠目录">−</button>
         </div>
         <div class="sidenav-body" id="sidenavBody">
-            <ul><li><a href="#agentmcp-与-skill读懂-ai-智能体的三层能力架构">Agent、MCP 与 Skill：读懂 AI 智能体的三层能力架构</a><ul><li><a href="#agent智能体会自己干活的-ai-系统">Agent（智能体）：会自己干活的 AI 系统</a><ul><li><a href="#什么是-agent">什么是 Agent</a></li><li><a href="#agent-的运作流程">Agent 的运作流程</a></li><li><a href="#harness把模型变成-agent-的工程外壳">Harness：把模型变成 Agent 的工程外壳</a></li><li><a href="#agent-面临的根本问题">Agent 面临的根本问题</a></li></ul></li><li><a href="#二mcpagent-连接世界的统一接口">二、MCP：Agent 连接世界的统一接口</a><ul><li><a href="#1-设计目标">1. 设计目标</a></li><li><a href="#2-原理与架构">2. 原理与架构</a></li><li><a href="#3-运作方式一次工具调用的完整流程">3. 运作方式：一次工具调用的完整流程</a></li></ul></li><li><a href="#三skillagent-做事的方法论">三、Skill：Agent 做事的方法论</a><ul><li><a href="#1-什么是-skill">1. 什么是 Skill</a></li><li><a href="#2-结构一个-skillmd-就够了">2. 结构：一个 SKILL.md 就够了</a></li><li><a href="#3-运作方式渐进式披露">3. 运作方式：渐进式披露</a></li></ul></li><li><a href="#四三者如何协作一张架构图看懂">四、三者如何协作：一张架构图看懂</a><ul><li><a href="#分层关系">分层关系</a></li><li><a href="#协作示例一次代码修复任务">协作示例：一次代码修复任务</a></li><li><a href="#选型决策">选型决策</a></li></ul></li><li><a href="#结语">结语</a></li></ul></li></ul>
+            <ul><li><a href="#agentmcp-与-skill读懂-ai-智能体的三层能力架构">Agent、MCP 与 Skill：读懂 AI 智能体的三层能力架构</a><ul><li><a href="#agent智能体会自己干活的-ai-系统">Agent（智能体）：会自己干活的 AI 系统</a><ul><li><a href="#什么是-agent">什么是 Agent</a></li><li><a href="#agent-的运作流程">Agent 的运作流程</a></li><li><a href="#harnessagent的执行框架">Harness：Agent的执行框架</a></li><li><a href="#agent-面临的根本问题">Agent 面临的根本问题</a></li></ul></li><li><a href="#二mcpagent-连接世界的统一接口">二、MCP：Agent 连接世界的统一接口</a><ul><li><a href="#1-设计目标">1. 设计目标</a></li><li><a href="#2-原理与架构">2. 原理与架构</a></li><li><a href="#3-运作方式一次工具调用的完整流程">3. 运作方式：一次工具调用的完整流程</a></li></ul></li><li><a href="#三skillagent-做事的方法论">三、Skill：Agent 做事的方法论</a><ul><li><a href="#1-什么是-skill">1. 什么是 Skill</a></li><li><a href="#2-结构一个-skillmd-就够了">2. 结构：一个 SKILL.md 就够了</a></li><li><a href="#3-运作方式渐进式披露">3. 运作方式：渐进式披露</a></li></ul></li><li><a href="#四三者如何协作一张架构图看懂">四、三者如何协作：一张架构图看懂</a><ul><li><a href="#分层关系">分层关系</a></li><li><a href="#协作示例一次代码修复任务">协作示例：一次代码修复任务</a></li><li><a href="#选型决策">选型决策</a></li></ul></li><li><a href="#结语">结语</a></li></ul></li></ul>
         </div>
     </aside>
 
@@ -115,11 +115,11 @@
 
 <p>这是一个<strong>循环（Loop）</strong>：观察 → 思考 → 行动 → 再观察，直到任务完成或达到终止条件。Agent 与 RAG、固定 Workflow 的本质区别就在于这种<strong>自主决策的循环</strong>——Workflow 的流程是预先编排死的，而 Agent 的下一步走哪里是模型现场决定的。</p>
 
-<h3 id="harness把模型变成-agent-的工程外壳">Harness：把模型变成 Agent 的工程外壳</h3>
+<h3 id="harnessagent的执行框架">Harness：Agent的执行框架</h3>
 
-<p>上面这个循环不会自己转起来。承载它运转的工程外壳，就是 <strong>Harness（运行外壳，也译作脚手架、承载框架）</strong>。Harness 原意是马具，作用是把马力套住、传导并控制起来；放到 Agent 里，它就是套在模型外面、让智能真正落到实处的全部工程设施：系统提示词、工具定义、主循环、上下文管理、权限审批、执行沙箱、状态与日志。</p>
+<p>上面这个循环不会自己转起来。承载它运转的内核，就是 <strong>Harness（译作脚手架、执行框架）</strong>。Harness 原意是马具，作用是把马力套住、传导并控制起来；放到 Agent 里，它就是套在模型外面、让智能真正落到实处的全部工程设施：系统提示词、工具定义、主循环、上下文管理、权限审批、执行沙箱、状态与日志。</p>
 
-<p>业界评测某个”Agent 有多强”时，评的往往不是裸模型，而是 <strong>Model + Harness</strong> 的组合；同一个模型换一套 harness，基准成绩和实际体验都可能明显不同。一个成熟的 Harness 通常包含这些部分：</p>
+<p>一个成熟的 Harness 通常包含这些部分：</p>
 
 <table>
   <thead>
@@ -163,9 +163,9 @@
   </tbody>
 </table>
 
-<p>这些部件与 MCP、Skill 不在同一层：<strong>Harness 是 Agent 的”壳”，MCP 是壳上开的标准接口，Skill 是按需装入的方法论</strong>。换更强的模型不一定能解决问题——如果上下文管理、工具描述或权限设计有缺陷，模型再强也会被拖累；反过来，一个打磨良好的 Harness 能让中等模型在垂直任务上稳定发挥。Claude Code、Codex CLI、Cursor 这类编码 Agent，本质上都是围绕代码任务反复打磨的 Harness，它们的差异很大一部分不在模型，而在文件读写策略、上下文压缩、命令审批和失败重试这些”壳”的设计上。</p>
+<p>这些部件与 MCP、Skill 不在同一层：<strong>Harness 是 Agent 的内核，MCP 是内核的标准接口，Skill 是按需装入的方法论</strong>。换更强的模型不一定能解决问题——如果上下文管理、工具描述或权限设计有缺陷，模型再强也会被拖累；反过来，一个打磨良好的 Harness 能让中等模型在垂直任务上稳定发挥。Claude Code、Codex CLI、Cursor 这类编码 Agent，本质上都是围绕代码任务反复打磨的 Harness，它们的差异很大一部分不在模型，而在文件读写策略、上下文压缩、命令审批和失败重试这些”壳”的设计上。</p>
 
-<p>一句话：<strong>模型决定能力上限，Harness 决定能力的兑现率；MCP 决定能碰到什么，Skill 决定按什么方法做。</strong></p>
+<p><strong>模型决定能力上限，Harness 决定能力的兑现率；MCP 决定能碰到什么，Skill 决定按什么方法做。</strong></p>
 
 <h3 id="agent-面临的根本问题">Agent 面临的根本问题</h3>
 

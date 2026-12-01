@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>N-Gram算法 | 心物婉转</title>
+    <meta name="author" content="Mukosame" />
+    <meta name="renderer" content="webkit">
+    <meta name="description" content="Everything about xwwz" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <link rel="stylesheet" href="/css/default.css" type="text/css" />
+    <link rel="stylesheet" href="/css/header.css" type="text/css" />
+    <link rel="stylesheet" href="/css/search.css" type="text/css" />
+    
+    <link rel="stylesheet" href="/css/article.css" />
+        
+    <link rel="stylesheet" href="/css/outline.css" />
+        
+    
+    
+    <link rel="stylesheet" href="/css/table.css" />
+    
+    
+    <link rel="stylesheet" href="/css/code.css" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="alternate" type="application/atom+xml" title="Recent Entries" href="/atom.xml" />
+    <script src="/js/jquery-1.7.1.min.js" type="text/javascript"></script>
+</head>
+
+<body>
+     <!-- mermaid.js — 流程图 / 状态图 / 时序图 / 架构图 / 类图
+     用法一：Markdown 里 ```mermaid ... ``` 围栏代码块，自动转 div.mermaid 再渲染
+     用法二：直接写 <div class="mermaid">...</div>
+     CDN：jsdelivr -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.mermaid) return;
+
+    // —— 桥接：把 kramdown / Rouge 渲染的代码块转成 mermaid 能识别的 div.mermaid ——
+    // 情况 A：Rouge 不认识 mermaid，直接输出 <pre><code class="language-mermaid">
+    document.querySelectorAll('pre code.language-mermaid').forEach(function (code) {
+      var div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      code.parentElement.replaceWith(div);
+    });
+    // 情况 B：其他 rouge 容器里恰好包含 mermaid 关键字（兜底）
+    var _mmdKeywords = /^(flowchart|graph|sequenceDiagram|stateDiagram|classDiagram|erDiagram|gantt|pie|timeline|journey|mindmap)/mi;
+    document.querySelectorAll('div.highlighter-rouge pre.highlight code').forEach(function (code) {
+      var text = code.textContent.trim();
+      if (_mmdKeywords.test(text) && !code.closest('.mermaid')) {
+        var div = document.createElement('div');
+        div.className = 'mermaid';
+        div.textContent = text;
+        var container = code.closest('div.highlighter-rouge');
+        (container || code).replaceWith(div);
+      }
+    });
+
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      securityLevel: 'loose',
+      flowchart: { htmlLabels: true, curve: 'basis' },
+      sequence: { actorMargin: 50 },
+      themeVariables: {
+        primaryColor: '#F5F2EA',
+        primaryTextColor: '#3A352B',
+        primaryBorderColor: '#D8CDB8',
+        lineColor: '#B8894A',
+        secondaryColor: '#FBF9F4',
+        tertiaryColor: '#F3EDE0',
+        fontSize: '15px',
+        fontFamily: '"Songti SC", "STSong", "PingFang SC", sans-serif'
+      }
+    });
+  });
+</script>
+<style>
+  /* mermaid 容器：和文章卡片风格统一 */
+  .mermaid {
+    margin: 1.4em auto;
+    max-width: 100%;
+    padding: 16px 12px;
+    background: #FBF9F4;
+    border: 1px solid #E8E3D8;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  .mermaid svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+</style>
+ <!--导航栏-->
+<header class="site-header">
+    <div class="header-inner">
+        <div class="site-brand">
+            <a href="/" class="site-title">偶得集</a>
+            <div id="random-line" class="random-line"></div>
+        </div>
+
+        <nav class="site-nav">
+            <a href="/" >随笔</a>
+            <a href="/thinking/" >灵光</a>
+            <a href="/memory" >知识库</a>
+            <a href="/project" >项目</a>
+        </nav>
+    </div>
+</header>
+
+<!--动态加载随机名言-->
+<script src="/js/random-line.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script>
+<script src="/js/code-tools.js"></script> <!--文章的灰色背景-->
+<link rel="stylesheet" href="/js/prettify/prettify.css" />
+<style type="text/css">
+    body { background:#e8e8e8; }
+    @media screen and (max-width: 750px){
+        body { background:#fff; }
+    }
+    @media screen and (max-width: 1020px){
+        body { background:#fff; }
+    }
+</style>
+
+
+<div id="content">
+    <aside class="sidenav" id="sidenav">
+        <div class="sidenav-header">
+            <span class="sidenav-title">目录</span>
+            <button class="sidenav-toggle" id="sidenavToggle" aria-label="折叠目录">−</button>
+        </div>
+        <div class="sidenav-body" id="sidenavBody">
+            <ul><li><a href="#引言">引言</a></li><li><a href="#马尔可夫香农与统计语言模型">马尔可夫、香农与统计语言模型</a><ul><li><a href="#马尔可夫把字母串看成链">马尔可夫:把字母串看成链</a></li><li><a href="#香农n-gram-近似与熵">香农：N-Gram 近似与熵</a></li><li><a href="#从语音识别到统计-nlp">从语音识别到统计 NLP</a></li></ul></li><li><a href="#n-gram定义估计与评价指标">N-Gram定义、估计与评价指标</a><ul><li><a href="#链式法则与马尔可夫假设">链式法则与马尔可夫假设</a></li><li><a href="#最大似然估计">最大似然估计</a></li><li><a href="#数据稀疏与参数爆炸">数据稀疏与参数爆炸</a></li><li><a href="#困惑度指标">困惑度指标</a></li></ul></li><li><a href="#平滑给未观测搭配分配概率">平滑：给未观测搭配分配概率</a><ul><li><a href="#加法平滑">加法平滑</a></li><li><a href="#good-turing-评估">Good-Turing 评估</a></li><li><a href="#回退与插值">回退与插值</a></li><li><a href="#44-绝对折扣与-kneser-ney">4.4 绝对折扣与 Kneser-Ney</a></li><li><a href="#45-stupid-backoff工程上的够用就好">4.5 Stupid Backoff：工程上的“够用就好”</a></li></ul></li><li><a href="#5-结构变体改变上下文的定义">5 结构变体：改变“上下文”的定义</a><ul><li><a href="#51-类别-n-gram">5.1 类别 N-Gram</a></li><li><a href="#52-缓存与自适应">5.2 缓存与自适应</a></li><li><a href="#53-跳跃与变长-n-gram">5.3 跳跃与变长 N-Gram</a></li><li><a href="#54-字符与子词-n-gram">5.4 字符与子词 N-Gram</a></li><li><a href="#55-贝叶斯与层次-n-gram">5.5 贝叶斯与层次 N-Gram</a></li><li><a href="#56-神经-n-gram">5.6 神经 N-Gram</a></li></ul></li><li><a href="#6-发展脉络">6 发展脉络</a></li><li><a href="#7-大模型时代的-n-gram">7 大模型时代的 N-Gram</a><ul><li><a href="#71-为什么没有消失">7.1 为什么没有消失</a></li><li><a href="#72-infini-gram把-n-推到无穷">7.2 Infini-Gram：把 n 推到无穷</a></li><li><a href="#73-投机解码n-gram-作为草稿模型">7.3 投机解码：N-Gram 作为草稿模型</a></li><li><a href="#74-与神经模型的互补">7.4 与神经模型的互补</a></li></ul></li><li><a href="#8-局限与适用边界">8 局限与适用边界</a></li><li><a href="#9-结语">9 结语</a></li><li><a href="#10-参考文献">10 参考文献</a></li></ul>
+        </div>
+    </aside>
+
+    <div class="entry">
+        <div class="entry-title"><a href="/ngram%E5%8F%8A%E5%85%B6%E5%8F%98%E4%BD%93" title="N-Gram算法">N-Gram算法</a></div>
+        <div class="entry-date">2026-11-29</div>
+        <h1 id="引言">引言</h1>
+
+<p>语言模型的核心任务，是给一个词序列分配概率：</p>
+
+\[P(w_1, w_2, \ldots, w_m)\]
+
+<p>理论上这个概率应由词序列的全部历史决定，但是自然语言的历史几乎无限长。对此，N-Gram 模型做了一个极端的近似剪枝，<strong>只保留最近 $n-1$ 个词作为上下文</strong>，把语言模型退化成一个可以查表计数的过程。</p>
+
+<p>这个近似很粗糙，却统治了语音识别、机器翻译、拼写纠错和输入法二十多年。它的平滑、回退、折扣、困惑度等概念，后来又被神经语言模型原样继承。今天 N-Gram 也没有消失。Infini-Gram 把 N-Gram 索引做到数万亿 token，投机解码用 N-Gram 匹配加速大模型，检索与记忆增强仍在借用精确匹配的思路。</p>
+
+<p>本文按三条线展开：先回到马尔可夫和香农的起点，再讨论 N-Gram 的定义、稀疏性与平滑，然后梳理结构变体，最后看它在神经时代和大模型时代的位置。</p>
+
+<h1 id="马尔可夫香农与统计语言模型">马尔可夫、香农与统计语言模型</h1>
+
+<h2 id="马尔可夫把字母串看成链">马尔可夫:把字母串看成链</h2>
+
+<p>1906 年，马尔可夫提出马尔可夫链，一个系统在时刻 $t$ 的状态只依赖前一时刻的状态，而与更早的历史无关，这就是<strong>马尔可夫性质</strong>，也是 N-Gram 最早的数学原型。</p>
+
+<p>1913 年，马尔可夫把这条链用到了语言上。他取普希金诗体小说《叶甫盖尼·奥涅金》的前 20000 个俄文字母，去掉标点和空格，只保留元音/辅音两个状态，统计状态之间的转移频率。结果发现，元音约占 43.2%，辅音约占 56.8%；元音之后出现辅音的概率约为 0.872，辅音之后出现元音的概率约为 0.663。这组数据表明，字母并不是独立随机出现的，前一个字母确实会改变下一个字母的分布。</p>
+
+<p>用今天的术语，这是一个二状态的一阶马尔可夫链，等价于在元音/辅音两个类别上做 bigram。马尔可夫关心的是概率论，他想为相依随机变量找到大数定律，语言只是他找到的、天然具有前后依赖的样本，但这个选择意外开启了统计语言建模的传统。</p>
+
+<h2 id="香农n-gram-近似与熵">香农：N-Gram 近似与熵</h2>
+
+<p>1948 年，香农在《通信的数学理论》中引入熵和交叉熵，并用 n 元字母组逼近英文，比如，1-gram 假设字母独立，2-gram 统计相邻字母，3-gram 统计三字母组合。随着 $n$ 增大，生成的文本越来越像英文，熵也越来越低，信息论从此为语言模型好不好提供了一个可计算的标尺。</p>
+
+<p>1951 年，香农在《Prediction and Entropy of Printed English》中做了著名的猜字母实验，让人根据前文逐个猜下一个字母，记录猜中所需的次数。27 个符号（26 个字母加空格）的均匀分布熵是 $\log_2 27 \approx 4.75$ bit/字符；人类预测者在已知约 100 个前文字母时，把英文熵压到 0.6–1.3 bit/字符，对应约 73%–87% 的冗余度。</p>
+
+<p>这个实验第一次把语言模型变成了可测量的预测问题。模型越好时，对下一个符号的不确定性越低，交叉熵和困惑度也越低。今天的交叉熵损失和困惑度，本质上仍是同一场猜字游戏，只是被试从人换成了神经网络。</p>
+
+<p>香农的 N-Gram 近似还揭示了一个后来反复出现的矛盾，<strong>$n$ 越大时，模型越能利用上下文，需要估计的参数也越多</strong>，这个矛盾贯穿了 N-Gram 的全部历史。</p>
+
+<h2 id="从语音识别到统计-nlp">从语音识别到统计 NLP</h2>
+
+<p>20 世纪 70—80 年代，IBM 的语音识别团队（Jelinek、Bahl、Mercer 等）把 N-Gram 作为解码时的语言模型，统计语言模型开始工程化。90 年代，统计机器翻译、拼写纠错、OCR、信息检索都把它当作标准组件；2000 年代，Google Web 1T 5-gram 又把语料规模推到万亿 token 量级。</p>
+
+<p>也是在这个时期，N-Gram 遭遇了它最重要的理论批评。乔姆斯基 1956 年指出，有限状态模型无法刻画自然语言中的长距离依赖和嵌套结构，N-Gram 是一个有限状态模型。这场争论没有让 N-Gram 消失，但是划出了它的边界，<strong>它擅长局部搭配和精确记忆，不擅长句法结构和语义泛化</strong>。后来的神经语言模型，某种程度上就是在补这两块短板。</p>
+
+<h1 id="n-gram定义估计与评价指标">N-Gram定义、估计与评价指标</h1>
+
+<h2 id="链式法则与马尔可夫假设">链式法则与马尔可夫假设</h2>
+
+<p>给定词序列 $w_1^m = (w_1, \ldots, w_m)$，由链式法则有：</p>
+
+\[P(w_1^m) = \prod_{i=1}^{m} P(w_i \mid w_1^{i-1})\]
+
+<p>直接估计每个条件概率仍然不可行，因为上下文 $w_1^{i-1}$ 太长。N-Gram 假设只保留最近 $n-1$ 个词：</p>
+
+<p>\begin{equation}
+P(w_1^m) \approx \prod_{i=1}^{m} P(w_i \mid w_{i-n+1}^{i-1})
+\label{eq:1-ngram}
+\end{equation}</p>
+
+<p>式 $\eqref{eq:1-ngram}$ 就是 N-Gram 语言模型的基本形式。当 $n=1$ 时称为 unigram，词与词独立；$n=2$ 时为 bigram，只看前一个词；$n=3$ 时为 trigram，看前两个词。一般把 N-Gram 看作 $n-1$ 阶马尔可夫链。实际实现中还会在句首补 $n-1$ 个 <code class="language-plaintext highlighter-rouge">&lt;s&gt;</code>、句尾补 <code class="language-plaintext highlighter-rouge">&lt;/s&gt;</code>，保证每个词都有完整上下文。以 trigram（$n=3$）为例，句子“我 爱 自然 语言”在训练时会被补成 <code class="language-plaintext highlighter-rouge">&lt;s&gt; &lt;s&gt; 我 爱 自然 语言 &lt;/s&gt;</code>。每个位置用到的前文是：</p>
+
+<ul>
+  <li>第 1 个词“我”：<code class="language-plaintext highlighter-rouge">&lt;s&gt;</code> <code class="language-plaintext highlighter-rouge">&lt;s&gt;</code></li>
+  <li>第 2 个词“爱”：<code class="language-plaintext highlighter-rouge">&lt;s&gt;</code> 我</li>
+  <li>第 3 个词“自然”：我 爱</li>
+  <li>第 4 个词“语言”：爱 自然</li>
+  <li>句尾 <code class="language-plaintext highlighter-rouge">&lt;/s&gt;</code>：自然 语言</li>
+</ul>
+
+<p>把这 5 个条件概率连乘，就是整句的概率。</p>
+
+<p>句首补 $n-1$ 个 <code class="language-plaintext highlighter-rouge">&lt;s&gt;</code>，是为了让第 1 个词也能凑齐 $n-1$ 个历史——否则它的条件概率没有定义，或者要为“句首”单独建一个模型。句尾补一个 <code class="language-plaintext highlighter-rouge">&lt;/s&gt;</code>，是让模型显式学习句子在哪里结束，也让任意长度的句子都能套用同一个公式。需要区分的是：<code class="language-plaintext highlighter-rouge">&lt;s&gt;</code> 只作为上下文出现，永远不会被预测；<code class="language-plaintext highlighter-rouge">&lt;/s&gt;</code> 则是被预测的目标之一。</p>
+
+<h2 id="最大似然估计">最大似然估计</h2>
+
+<p>给定训练语料，最直接的做法是数频次。N-Gram 的最大似然估计为：</p>
+
+<p>\begin{equation}
+P_{\text{ML}}(w_i \mid w_{i-n+1}^{i-1}) =
+\frac{c(w_{i-n+1}^{i})}{c(w_{i-n+1}^{i-1})}
+\label{eq:2-mle}
+\end{equation}</p>
+
+<p>其中 $c(\cdot)$ 表示序列在语料中出现的次数。公式 $\eqref{eq:2-mle}$ 的表示，在历史 $h$ 出现过的所有场合中，看有多少次后面跟着 $w$。</p>
+
+<p>例如，训练语料只有三句：</p>
+
+<ul>
+  <li>我 爱 自然 语言 处理</li>
+  <li>我 爱 机器 学习</li>
+  <li>自然 语言 处理 很 有趣</li>
+</ul>
+
+<p>那么 $c(\text{自然})=2$，$c(\text{自然 语言})=2$，所以 $P(\text{语言}\mid\text{自然})=1$；同理 $P(\text{处理}\mid\text{语言})=1$。但“自然 处理”从未出现，其最大似然估计为 0，即便句子中有大量匹配的组合，但是只要句子里有一个这样的 bigram，整句概率就会变成 0，这就是 N-Gram 最致命的稀疏性问题。</p>
+
+<p>稀疏性问题是由于训练语料无法覆盖所有可能的语言组合，导致许多在测试时出现的合法 N-Gram 在训练集中从未出现过，从而被最大似然估计赋予零概率的现象。在逻辑上可以想象，语料组合是指数级增长，而N-Gram 数量仅随其长度线性增长，两者之间的巨大差距，注定了绝大多数可能的词串无法被语料覆盖。语言中词与词的搭配极其多样复杂，即使语料库非常庞大，也无法精确建模所有可能的词串。大量合法的搭配在自然语言中本身就是低频的长尾事件。</p>
+
+<blockquote>
+  <p>长尾事件可以理解为单个事件发生的概率很低、很罕见，但这类罕见事件的种类非常多，合起来在总体中占很大比例。长尾事件不等于不重要。单个长尾事件概率低，但种类多、总量大，测试时很容易遇到，所以会造成模型给合法句子打 0。</p>
+</blockquote>
+
+<h2 id="数据稀疏与参数爆炸">数据稀疏与参数爆炸</h2>
+
+<p>自然语言服从齐夫定律，即少数词高频出现，绝大多数词低频甚至只出现一次。N-Gram 的组合空间则随阶数指数增长。若词表大小为 $V$，$n$-gram 的参数上限是 $V^n$。以 $V=50000$ 为例：</p>
+
+<p><strong>表 1　N-Gram 阶数与参数空间</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">阶数 $n$</th>
+      <th style="text-align: left">名称</th>
+      <th style="text-align: left">上下文长度</th>
+      <th style="text-align: left">参数上限 $V^n$</th>
+      <th style="text-align: left">典型问题</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">unigram</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">$5\times10^4$</td>
+      <td style="text-align: left">完全没有上下文，无法区分搭配</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">bigram</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">$2.5\times10^9$</td>
+      <td style="text-align: left">参数尚可接受，但仍大量未观测</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">trigram</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">$1.25\times10^{14}$</td>
+      <td style="text-align: left">稀疏性开始严重，存储压力上升</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4-gram</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">$6.25\times10^{18}$</td>
+      <td style="text-align: left">绝大多数组合从未出现</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5-gram</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">$3.1\times10^{23}$</td>
+      <td style="text-align: left">只有 Web 级语料才勉强覆盖</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">$\infty$</td>
+      <td style="text-align: left">$\infty$-gram</td>
+      <td style="text-align: left">整个前缀</td>
+      <td style="text-align: left">不预先枚举</td>
+      <td style="text-align: left">依赖后缀数组等索引结构</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>表 1 的参数量是所有可能组合的理论上限；实际模型只存观测到的 N-Gram，因此远小于 $V^n$。但即便只存观测值，语料中绝大多数可能的 N-Gram 仍然没有出现。<strong>阶数越高，上下文越丰富，未观测事件也越多</strong>，这就是 N-Gram 的结构性两难。</p>
+
+<h2 id="困惑度指标">困惑度指标</h2>
+
+<p>语言模型常用的内在评价指标是困惑度（perplexity，PPL）：</p>
+
+\[\begin{equation}
+\begin{aligned}
+\mathrm{PPL}(W)
+&amp;= \left(\prod_{i=1}^{N}\frac{1}{P(w_i\mid h_i)}\right)^{1/N} \\
+&amp;= \exp\left(-\frac{1}{N}\sum_{i=1}^{N}\log P(w_i \mid h_i)\right) \\
+&amp;= P(W)^{-1/N}
+\end{aligned}
+\label{eq:3-ppl}
+\end{equation}\]
+
+<p>其中 $N$ 是测试集的所有词元数量（token数量），$h_i$ 是第 $i$ 个词前面的历史上下文词序列，测试每一个词元的候选项数量并求平均。公式 $\eqref{eq:3-ppl}$ 可以理解为模型对测试文本的候选数，即模型平均在多少个词里犹豫。当模型困惑度越低，模型越不意外，取值越接近于1。另外，PPL 取值$\ge 1$，因为 $P(w_i\mid h_i)\le 1$，所以 $1/P\ge 1$，几何平均也 $\ge 1$。</p>
+
+<p>先对数、后指数公式形式的设计目标是为了保障数值稳定和量纲直观。对数可以把连乘变求和，原本的直接连乘会数值下溢（超出浮点数精度，截断为0），不好做平均，先做指数后求和可以避免这个问题。对数则还原为候选数的量纲</p>
+
+<p>困惑度只有在<strong>词表、分词方式和 OOV 处理（Out-of-Vocabulary，词表外词）一致</strong>时才可比较。它是一个衡量模型在自身形式化目标上表现的内在指标，困惑度更低不必然意味着在机器翻译、问答准确率、分类F1、情感分析等下游任务的效果更好，但在 N-Gram 时代，它是最便宜、最稳定的模型选择依据。</p>
+
+<h1 id="平滑给未观测搭配分配概率">平滑：给未观测搭配分配概率</h1>
+
+<p>平滑（smoothing）是 N-Gram 算法稀疏性缺陷的一种解决方案，其核心思想是从已观测搭配中分出一部分概率质量，给未观测搭配，使模型不会因为一个零概率 N-Gram 而全盘失效。其中，概率质量理解为归一化后的词元计数，未观测搭配指词表内词构成、但高阶未观测的搭配（如1阶、2阶出现过，但是3阶未观测的搭配），不考虑词表外的搭配。好的平滑要在<strong>区分度</strong>（给已观测的搭配更高概率）和<strong>覆盖率</strong>（给未观测搭配合理概率）之间取得平衡。</p>
+
+<h2 id="加法平滑">加法平滑</h2>
+
+<p>最简单的平滑是加1法（add-one，也称 Laplace 平滑）：</p>
+
+<p>\begin{equation}
+P_{\text{add-1}}(w \mid h) =
+\frac{c(hw)+1}{c(h)+V}
+\label{eq:4-addone}
+\end{equation}</p>
+
+<p>其中，$c(hw)$表示训练语料中，历史 $h$ 后面恰好接词 $w$ 这个 N-gram 出现的次数，$c(h)$表示训练语料中，历史 $h$ 作为上下文出现的总次数。公式 $\eqref{eq:4-addone}$ 相当于假设每个 N-Gram 都预先出现了一次。更一般地，扩充加 $k$ 法为 $(c(hw)+k)/(c(h)+kV)$，当$k&lt;1$ 时称为 Lidstone 平滑。</p>
+
+<p>加1法的问题也很明显：当词表 $V$ 很大时，分母被加上一个巨大的数，大量概率质量被分给了从未出现的 N-Gram，反而损害了高频搭配的估计。它适合做教学示例和基线，却很少是实际语言模型的最佳选择。</p>
+
+<h2 id="good-turing-评估">Good-Turing 评估</h2>
+
+<p>Good-Turing 换了一个思路，它不关注某个 N-Gram 出现了多少次，而看出现了 $r$ 次的 N-Gram 有多少种。令 $N_r$ 为出现恰好 $r$ 次的 N-Gram 种类数，它假设：</p>
+
+\[r N_r \approx (r+1) N_{r+1}\]
+
+<p>左边是出现 $r$ 次的 N-gram 的总计数贡献，右边是出现 $r+1$ 次的 N-gram 的总计数贡献。基于这个假设，它把每一阶的计数次数替换为高阶修正：</p>
+
+\[r^* = (r+1)\frac{N_{r+1}}{N_r}\]
+
+<p>直观地说，如果一个 N-Gram 出现了 $r$ 次，就用出现 $r+1$ 次的那些 N-Gram 的平均表现来修正它。由于 往往高频的词元种类更少（$N_{r+1}/N_r&lt;1$），因此高频档的 $r^*$ 通常略小于 $r$，整个计数分布也随之重新分配，高频词概率质量略降，低频和零频获得概率质量。所有未出现的 N-Gram 分到的总概率质量为 $N_1/N$，其中 $N$ 是训练集中的 N-Gram 总数。</p>
+
+<p>Good-Turing 的优点是几乎没有额外参数，且能自动估计缺失质量；缺点是高频区域的 $N_r$ 很小，$r^*$ 估计不稳定，通常需要对 $r^*$ 再做平滑。它很少单独作为完整的语言模型，但常被用作 Katz 回退中的折扣估计。</p>
+
+<h2 id="回退与插值">回退与插值</h2>
+
+<p>当高阶 N-Gram 没出现时，最自然的想法是退一步，用低阶分布来近似。Katz 回退通过将见过的 N-Gram 按 Good-Turing 折扣，未见的 N-Gram 按比例回退到更短的历史。</p>
+
+\[\begin{equation}
+P_{\text{Katz}}(w \mid h) =
+\begin{cases}
+&amp; d_r \dfrac{c(hw)}{c(h)}, &amp; c(hw) &gt; 0, \\
+&amp;\alpha(h)\, P_{\text{Katz}}(w \mid h'), &amp; c(hw) = 0,
+\end{cases}
+\label{eq:5-katz}
+\end{equation}\]
+
+<p>其中 $h’$ 是去掉最远一个词后的历史，$d_r = r^*/r$ 是折扣因子，$\alpha(h)$ 用来保证回退后的分布归一化。公式 $\eqref{eq:5-katz}$ 是一种硬回退，N-Gram的N要么用高阶，要么用低阶，两者没有按照权重插值混合。</p>
+
+<p>Jelinek-Mercer 插值则把不同阶的分布加权混合：</p>
+
+<p>\begin{equation}
+P_{\text{JM}}(w \mid h) =
+\lambda(h) P_{\text{ML}}(w \mid h)</p>
+<ul>
+  <li>(1-\lambda(h)) P_{\text{JM}}(w \mid h’)
+\label{eq:6-jm}
+\end{equation}</li>
+</ul>
+
+<p>公式 $\eqref{eq:6-jm}$ 中的 $\lambda(h)$ 通常在 held-out 数据上估计，也可以随上下文频次变化。相比 Katz 的硬切换，插值的过渡更平滑，在数据不足时更稳健；Katz 在数据充足、折扣估计可靠时表现更好。</p>
+
+<h2 id="44-绝对折扣与-kneser-ney">4.4 绝对折扣与 Kneser-Ney</h2>
+
+<p>绝对折扣（absolute discounting）把每个非零计数统一减去一个常数 $D$，把省下来的概率质量分给低阶分布：</p>
+
+<p>\begin{equation}
+P_{\text{AD}}(w \mid h) =
+\frac{\max(c(hw)-D,0)}{c(h)}</p>
+<ul>
+  <li>\lambda(h) P_{\text{AD}}(w \mid h’)
+\label{eq:7-ad}
+\end{equation}</li>
+</ul>
+
+<p>其中 $\lambda(h) = D \cdot N_{1+}(h\bullet)/c(h)$，$N_{1+}(h\bullet)$ 表示历史 $h$ 后面出现过的不同词数。公式 $\eqref{eq:7-ad}$ 只用了两个参数（$D$ 和低阶分布），却通常比加法平滑稳健得多。</p>
+
+<p>Kneser-Ney 在绝对折扣的基础上做了一个关键改动：<strong>低阶分布不再用原始频次，而用“接续计数”</strong>。一个词在低阶上的重要性，不应取决于它本身出现得多不多，而应取决于它能在多少种不同上下文中出现。于是：</p>
+
+<p>\begin{equation}
+P_{\text{KN}}(w \mid h) =
+\frac{\max(c(hw)-D,0)}{c(h)}</p>
+<ul>
+  <li>\lambda(h) P_{\text{KN}}(w \mid h’)
+\label{eq:8-kn}
+\end{equation}</li>
+</ul>
+
+<p>最低阶的 unigram 用接续计数估计：</p>
+
+\[P_{\text{KN}}(w) = \frac{N_{1+}(\bullet w)}{N_{1+}(\bullet\bullet)}\]
+
+<p>其中 $N_{1+}(\bullet w)$ 是“前面至少有一个不同词、后面是 $w$”的 bigram 种类数，$N_{1+}(\bullet\bullet)$ 是所有不同 bigram 的种类数。</p>
+
+<p>经典例子是“Francisco”：它的原始词频不低，但几乎只出现在“San”后面。如果按原始频次，它作为 unigram 会得到很高的概率，从而在被回退时过度抬高；而按接续计数，它只对应很少的不同前文，低阶概率反而较低。这正是 Kneser-Ney 有效的原因：<strong>它区分了“词本身常见”和“词能出现在多种上下文中”</strong>。</p>
+
+<p>Chen 与 Goodman 在 1999 年的系统实验中比较了各类平滑方法，并提出改进的 Kneser-Ney（对计数为 1、2 和 3 以上的 N-Gram 使用不同的折扣），此后 Kneser-Ney 长期是计数型语言模型的事实标准。</p>
+
+<h2 id="45-stupid-backoff工程上的够用就好">4.5 Stupid Backoff：工程上的“够用就好”</h2>
+
+<p>当语料大到万亿 token 时，Kneser-Ney 的折扣估计和归一化开销都变得昂贵。Google 在 2007 年提出 Stupid Backoff：不做折扣、不做归一化，只在回退时乘一个固定系数：</p>
+
+<p>\begin{equation}
+S(w \mid h) =
+\begin{cases}
+\dfrac{c(hw)}{c(h)}, &amp; c(hw) &gt; 0,\[4pt]
+\alpha\, S(w \mid h’), &amp; \text{otherwise},
+\end{cases}
+\quad \alpha = 0.4
+\label{eq:9-sb}
+\end{equation}</p>
+
+<p>式 $\eqref{eq:9-sb}$ 得到的 $S$ 不是概率，不满足归一化；它只是一个“分数”，用于在解码器里比较候选。也正因如此，Stupid Backoff 无法直接计算困惑度，却极其适合大规模分布式计数：只需要原始频次，不需要 Good-Turing 的 $N_r$ 统计，也不需要归一化常数。</p>
+
+<p>Brants 等人在 2 万亿 token、3000 亿 N-Gram 的规模上训练，发现随着数据量增加，Stupid Backoff 的翻译质量会逐渐逼近 Kneser-Ney。这是一个典型的工程折衷：<strong>当数据足够大时，平滑的精巧程度可以让位于计算的可扩展性</strong>。</p>
+
+<p><strong>表 2　常见平滑方法对比</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">方法</th>
+      <th style="text-align: left">核心操作</th>
+      <th style="text-align: left">是否归一化</th>
+      <th style="text-align: left">优点</th>
+      <th style="text-align: left">局限</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">加法平滑</td>
+      <td style="text-align: left">每个计数加 1 或 $k$</td>
+      <td style="text-align: left">是</td>
+      <td style="text-align: left">简单、易实现</td>
+      <td style="text-align: left">大词表下严重高估未见事件</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Good-Turing</td>
+      <td style="text-align: left">用 $N_{r+1}/N_r$ 调整计数</td>
+      <td style="text-align: left">部分</td>
+      <td style="text-align: left">自动估计缺失质量</td>
+      <td style="text-align: left">高频计数不稳定，需二次平滑</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Katz 回退</td>
+      <td style="text-align: left">见过的折扣，未见的回退</td>
+      <td style="text-align: left">是</td>
+      <td style="text-align: left">高低阶分工明确</td>
+      <td style="text-align: left">折扣估计依赖 Good-Turing</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Jelinek-Mercer</td>
+      <td style="text-align: left">不同阶分布线性插值</td>
+      <td style="text-align: left">是</td>
+      <td style="text-align: left">过渡平滑、稳健</td>
+      <td style="text-align: left">需要 held-out 调参</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">绝对折扣</td>
+      <td style="text-align: left">每个非零计数减 $D$</td>
+      <td style="text-align: left">是</td>
+      <td style="text-align: left">参数少、效果好</td>
+      <td style="text-align: left">低阶仍用原始频次</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Kneser-Ney</td>
+      <td style="text-align: left">绝对折扣 + 接续计数</td>
+      <td style="text-align: left">是</td>
+      <td style="text-align: left">计数型模型的最强基线</td>
+      <td style="text-align: left">实现与调参更复杂</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Stupid Backoff</td>
+      <td style="text-align: left">固定系数回退，不归一化</td>
+      <td style="text-align: left">否</td>
+      <td style="text-align: left">可扩展到万亿 token</td>
+      <td style="text-align: left">分数不可解释为概率</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1 id="5-结构变体改变上下文的定义">5 结构变体：改变“上下文”的定义</h1>
+
+<p>平滑解决的是“没见过怎么办”；结构变体解决的则是另一个问题：<strong>“上下文一定要是连续的 $n$ 个词吗？”</strong> 固定窗口只是最简单的选择，下面几类变体分别从类别、时间、距离、字符、层次和表示六个方向改写了这个假设。</p>
+
+<p><strong>图 1　N-Gram 方法谱系</strong></p>
+
+<pre><code class="language-mermaid">flowchart TD
+    A[统计 N-Gram] --&gt; B[平滑与折扣]
+    A --&gt; C[结构变体]
+    A --&gt; D[贝叶斯 N-Gram]
+    A --&gt; E[神经 N-Gram]
+    B --&gt; B1[加法 / Good-Turing]
+    B --&gt; B2[Katz 回退]
+    B --&gt; B3[插值 / 绝对折扣]
+    B3 --&gt; B4[Kneser-Ney]
+    C --&gt; C1[类别 N-Gram]
+    C --&gt; C2[缓存 / 跳跃 / 变长]
+    C --&gt; C3[字符 / 子词 N-Gram]
+    B4 --&gt; F[Infini-Gram]
+    E --&gt; G[RNN / Transformer LM]
+</code></pre>
+
+<h2 id="51-类别-n-gram">5.1 类别 N-Gram</h2>
+
+<p>类别 N-Gram（class-based N-Gram）先把词聚成若干类别，再在类别序列上建模：</p>
+
+\[P(w_i \mid w_{i-1}) \approx P(w_i \mid c(w_i))\, P(c(w_i) \mid c(w_{i-1}))\]
+
+<p>Brown 等人在 1992 年用互信息最大化的贪心聚类得到词类，并证明类别模型可以在数据稀疏时提供比词级 bigram 更好的泛化。它的优点是参数从 $V^2$ 降到 $V \times K + K^2$（$K$ 为类别数），能缓解稀疏；缺点是类别划分会丢失词级细节，且聚类本身需要额外计算。实际系统中常把类别模型与词级模型插值，而不是完全替代。</p>
+
+<h2 id="52-缓存与自适应">5.2 缓存与自适应</h2>
+
+<p>缓存模型（cache language model）假设“刚出现过的词更可能再次出现”。Kuhn 和 De Mori 在 1990 年提出把最近一段历史中的词频作为一个动态组件，与静态 N-Gram 插值：</p>
+
+\[P(w \mid h) = \lambda P_{\text{static}}(w \mid h) + (1-\lambda)\frac{c_{\text{cache}}(w)}{|\text{cache}|}\]
+
+<p>其中 $c_{\text{cache}}(w)$ 是词 $w$ 在最近窗口中的次数。缓存模型能快速适应话题漂移，在语音识别和输入法中尤其有用；但它只记住“最近”，无法处理长期主题，而且窗口大小和插值权重需要调参。</p>
+
+<h2 id="53-跳跃与变长-n-gram">5.3 跳跃与变长 N-Gram</h2>
+
+<p>固定 N-Gram 假设相邻词构成上下文，但语言中的依赖未必相邻。<strong>跳跃 N-Gram</strong>（skip N-Gram）允许在上下文中跳过若干词，例如用“我 __ 自然 语言”预测“处理”；<strong>变长 N-Gram</strong> 则不再固定阶数，根据数据证据选择合适的历史长度。</p>
+
+<p>这类方法可以看作从“链”走向“图”：上下文不再是前缀，而是若干位置的组合。Rosenfeld 在 1996 年的最大熵语言模型中系统使用了跳跃特征；PPM（Prediction by Partial Matching）则用可变阶上下文做自适应压缩，思想与变长 N-Gram 同源。代价是特征空间更大、估计更困难，实际系统通常只保留少量跳跃模式。</p>
+
+<h2 id="54-字符与子词-n-gram">5.4 字符与子词 N-Gram</h2>
+
+<p>把词换成字符，N-Gram 就变成了字符 N-Gram。它不需要分词，对拼写错误、形态变化和未登录词更稳健，因而被广泛用于语言识别、文本分类、拼写纠错和作者归属。Cavnar 与 Trenkle 在 1994 年用字符 N-Gram 的频次剖面做文本分类，是这一路线的经典工作。</p>
+
+<p>字符 N-Gram 的局限是序列更长、语义更弱；它能捕捉“看起来像不像”，却很难捕捉词义。今天神经模型中的子词切分（BPE、WordPiece）可以看作另一种“子词单元”的构造方式，但它与字符 N-Gram 的计数逻辑并不相同：前者是 tokenization，后者是特征提取。</p>
+
+<h2 id="55-贝叶斯与层次-n-gram">5.5 贝叶斯与层次 N-Gram</h2>
+
+<p>Kneser-Ney 的接续计数有一个漂亮的贝叶斯解释。Teh 在 2006 年提出层次 Pitman-Yor 语言模型（HPYLM）：不同阶的 N-Gram 分布通过一个共享的基分布连成层次结构，低阶分布为高阶提供先验，数据在不同阶之间共享统计强度。Kneser-Ney 可以看作这个层次模型的一种近似推断。</p>
+
+<p>层次贝叶斯方法的价值在于：它把“回退”从工程技巧变成了概率模型的一部分，折扣和插值权重可以由数据推断，而不是手工设定。代价是推断更复杂，训练成本更高；在万亿 token 规模上，计数方法仍然更有优势。</p>
+
+<h2 id="56-神经-n-gram">5.6 神经 N-Gram</h2>
+
+<p>2003 年，Bengio 等人提出神经概率语言模型（NPLM），用分布式词向量和神经网络替代查表：</p>
+
+<p>\begin{equation}
+y = b + W x + U \tanh(d + H x)
+\label{eq:10-nplm}
+\end{equation}</p>
+
+<p>其中 $x$ 是前 $n-1$ 个词向量的拼接，$y$ 是词表上的未归一化得分，经过 softmax 得到概率。公式 $\eqref{eq:10-nplm}$ 的意义不在结构本身，而在于它同时解决了两个问题：<strong>词与词之间的相似性</strong>由连续向量表达，<strong>上下文组合</strong>由非线性函数学习。这直接绕开了 N-Gram 的“词表爆炸”和“完全没见过的组合概率为零”。</p>
+
+<p>此后的 RNN 语言模型、神经缓存（neural cache）、N-Grammer 等，都可以看作 N-Gram 思想的神经化：N-Grammer 在 Transformer 中引入隐式的 N-Gram 表示，神经缓存则用最近上下文动态调整预测。它们保留了“看局部上下文”的归纳偏置，但不再显式计数。</p>
+
+<p><strong>表 3　主要结构变体对比</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">变体</th>
+      <th style="text-align: left">代表工作</th>
+      <th style="text-align: left">核心改动</th>
+      <th style="text-align: left">主要收益</th>
+      <th style="text-align: left">主要代价</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">类别 N-Gram</td>
+      <td style="text-align: left">Brown et al., 1992</td>
+      <td style="text-align: left">词聚类后在类别序列上建模</td>
+      <td style="text-align: left">缓解稀疏、参数更少</td>
+      <td style="text-align: left">丢失词级细节</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">缓存模型</td>
+      <td style="text-align: left">Kuhn &amp; De Mori, 1990</td>
+      <td style="text-align: left">最近词频作为动态组件</td>
+      <td style="text-align: left">快速适应话题变化</td>
+      <td style="text-align: left">只适合短期记忆</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">跳跃/变长 N-Gram</td>
+      <td style="text-align: left">Rosenfeld, 1996；PPM</td>
+      <td style="text-align: left">上下文可跳词、阶数可变</td>
+      <td style="text-align: left">捕捉非相邻依赖</td>
+      <td style="text-align: left">特征空间大、估计难</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">字符 N-Gram</td>
+      <td style="text-align: left">Cavnar &amp; Trenkle, 1994</td>
+      <td style="text-align: left">以字符而非词为单元</td>
+      <td style="text-align: left">免分词、抗拼写噪声</td>
+      <td style="text-align: left">语义弱、序列长</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">HPYLM</td>
+      <td style="text-align: left">Teh, 2006</td>
+      <td style="text-align: left">层次 Pitman-Yor 先验</td>
+      <td style="text-align: left">回退变成概率推断</td>
+      <td style="text-align: left">训练与推断复杂</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">神经 N-Gram</td>
+      <td style="text-align: left">Bengio et al., 2003</td>
+      <td style="text-align: left">分布式表示 + 神经网络</td>
+      <td style="text-align: left">语义泛化、缓解稀疏</td>
+      <td style="text-align: left">训练成本高、可解释性弱</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1 id="6-发展脉络">6 发展脉络</h1>
+
+<p>把前面的节点串起来，N-Gram 的历史大致可以分为三个阶段。</p>
+
+<p><strong>统计时代（1906—2000）</strong>：从马尔可夫链到香农熵，从 IBM 语音识别到 Katz、Kneser-Ney，核心问题是“如何从有限语料估计无限组合的概率”。平滑、回退、折扣、插值这些概念都在这个阶段成熟。</p>
+
+<p><strong>神经时代（2003—2017）</strong>：Bengio 的 NPLM 用分布式表示绕开了词表爆炸，RNN 语言模型进一步引入变长记忆，Transformer 则用注意力替代循环。N-Gram 从主角退为基线，但它的问题意识——局部上下文、稀疏性、评价指标——被完整继承。</p>
+
+<p><strong>大模型时代（2018—）</strong>：GPT、BERT 之后，语言模型的主战场转向预训练和缩放。N-Gram 看似退场，却在检索、记忆、投机解码、数据分析和可解释性研究中重新出现；Infini-Gram 更是把“数 N-Gram”推到了数万亿 token 的规模。</p>
+
+<p><strong>表 4　N-Gram 发展时间线</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">时间</th>
+      <th style="text-align: left">事件</th>
+      <th style="text-align: left">意义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">1906</td>
+      <td style="text-align: left">马尔可夫提出马尔可夫链</td>
+      <td style="text-align: left">为“只看前一个状态”提供数学基础</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1913</td>
+      <td style="text-align: left">马尔可夫统计《叶甫盖尼·奥涅金》字母</td>
+      <td style="text-align: left">马尔可夫链首次用于语言文本</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1948</td>
+      <td style="text-align: left">香农《通信的数学理论》</td>
+      <td style="text-align: left">熵、交叉熵与 N-Gram 近似</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1951</td>
+      <td style="text-align: left">香农“猜字母”实验</td>
+      <td style="text-align: left">英文熵约 0.6–1.3 bit/字符</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1956</td>
+      <td style="text-align: left">乔姆斯基提出形式语言层次</td>
+      <td style="text-align: left">指出有限状态模型的表达局限</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1970s–80s</td>
+      <td style="text-align: left">IBM 将 N-Gram 用于语音识别</td>
+      <td style="text-align: left">统计语言模型工程化</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1987</td>
+      <td style="text-align: left">Katz 回退</td>
+      <td style="text-align: left">Good-Turing 折扣 + 回退</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1990</td>
+      <td style="text-align: left">缓存语言模型</td>
+      <td style="text-align: left">动态适应最近上下文</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1991</td>
+      <td style="text-align: left">Witten-Bell 平滑</td>
+      <td style="text-align: left">零频问题的自适应估计</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1992</td>
+      <td style="text-align: left">类别 N-Gram</td>
+      <td style="text-align: left">词聚类缓解稀疏</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1995</td>
+      <td style="text-align: left">Kneser-Ney 平滑</td>
+      <td style="text-align: left">接续计数，计数型模型最强基线之一</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">1999</td>
+      <td style="text-align: left">Chen &amp; Goodman 系统比较</td>
+      <td style="text-align: left">改进 Kneser-Ney 成为标准</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2003</td>
+      <td style="text-align: left">Bengio 神经概率语言模型</td>
+      <td style="text-align: left">分布式表示进入语言模型</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2006</td>
+      <td style="text-align: left">Google Web 1T 5-gram；HPYLM</td>
+      <td style="text-align: left">万亿 token 语料；贝叶斯层次模型</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2007</td>
+      <td style="text-align: left">Stupid Backoff</td>
+      <td style="text-align: left">2 万亿 token、3000 亿 N-Gram</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2017</td>
+      <td style="text-align: left">Transformer</td>
+      <td style="text-align: left">注意力取代循环，长依赖建模</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2018</td>
+      <td style="text-align: left">GPT / BERT</td>
+      <td style="text-align: left">预训练语言模型时代</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2022</td>
+      <td style="text-align: left">N-Grammer</td>
+      <td style="text-align: left">Transformer 中的隐式 N-Gram</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2023</td>
+      <td style="text-align: left">Prompt Lookup Decoding</td>
+      <td style="text-align: left">用 N-Gram 匹配做投机解码</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2024</td>
+      <td style="text-align: left">Infini-Gram</td>
+      <td style="text-align: left">5 万亿 token、无界 n 的 N-Gram 索引</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1 id="7-大模型时代的-n-gram">7 大模型时代的 N-Gram</h1>
+
+<h2 id="71-为什么没有消失">7.1 为什么没有消失</h2>
+
+<p>神经语言模型擅长泛化，但在一些场景里，N-Gram 的“笨办法”反而不可替代：</p>
+
+<ul>
+  <li><strong>无需训练</strong>：只要语料，数一遍就能用；没有梯度、没有优化器、没有 GPU。</li>
+  <li><strong>精确计数</strong>：对长尾实体、专有名词、代码片段，精确匹配比参数化记忆更可靠。</li>
+  <li><strong>可解释</strong>：每个概率都能追溯到具体的出现位置和频次。</li>
+  <li><strong>低成本</strong>：索引可以放在磁盘，查询在 CPU 上完成；Infini-Gram 的索引约为每 token 7 字节。</li>
+  <li><strong>可作为对照</strong>：在分析神经模型时，N-Gram 提供了一个“纯记忆、无泛化”的参照系。</li>
+</ul>
+
+<p>这也是为什么 N-Gram 没有像规则系统那样被完全取代：它不是神经模型的竞争对手，而是另一种互补的记忆机制。</p>
+
+<h2 id="72-infini-gram把-n-推到无穷">7.2 Infini-Gram：把 n 推到无穷</h2>
+
+<p>2024 年，Liu 等人提出 Infini-Gram：在 5 万亿 token 的语料上构建后缀数组，支持任意 $n$ 的 N-Gram 查询，并允许 $n$ 无界——当更长上下文仍有非零计数时，就用更长的上下文；否则回退到较短上下文。它不预先枚举 N-Gram 计数表，而是通过后缀数组在毫秒级定位匹配。</p>
+
+<p>结果很有说服力：在人类撰写文本的下一 token 预测上，$\infty$-gram 的准确率约为 47%，而 5-gram 约为 29%；把 $\infty$-gram 与神经语言模型插值，困惑度最多降低约 73%，即使神经模型是 70B 规模。索引约占每 token 7 字节，计数查询约 20 毫秒，$\infty$-gram 查询通常不超过 200 毫秒，且训练和推理都不需要 GPU。</p>
+
+<p>这组结果说明了两件事：第一，<strong>更长的精确上下文确实有信息量</strong>，固定 $n \leq 5$ 丢弃了太多信号；第二，<strong>N-Gram 的稀疏性仍然存在</strong>，$\infty$-gram 的优势来自“能找到多长的匹配就用多长”，而不是真的学到了语义。</p>
+
+<h2 id="73-投机解码n-gram-作为草稿模型">7.3 投机解码：N-Gram 作为草稿模型</h2>
+
+<p>大模型逐 token 生成很慢，投机解码的思路是“先猜几个 token，再让大模型一次性验证”。Prompt Lookup Decoding 把“草稿模型”换成了一个极简的 N-Gram 匹配：在输入 prompt 中查找当前末尾 $k$ 个 token 之前出现过的位置，把后面的连续 token 作为候选，交给目标模型验证。</p>
+
+<p>在摘要、文档问答、代码编辑等“输出大量复制输入”的任务中，输入与输出之间存在大量 N-Gram 重叠，这种方法可以获得约 2–4 倍加速，且不改变贪心解码的结果。它已经被 Transformers、vLLM 等框架吸收（vLLM 中可设置 <code class="language-plaintext highlighter-rouge">speculative_model="[ngram]"</code>）。</p>
+
+<p>这说明 N-Gram 在大模型时代的新角色：<strong>不是生成模型，而是生成过程的加速器和记忆索引</strong>。</p>
+
+<h2 id="74-与神经模型的互补">7.4 与神经模型的互补</h2>
+
+<p>N-Gram 与神经模型的关系，可以从三个层面理解：</p>
+
+<ol>
+  <li><strong>插值/融合</strong>：把 N-Gram 概率与神经模型概率加权，利用前者对长尾的精确记忆弥补后者的泛化误差；Infini-Gram 的实验就是一个例子。</li>
+  <li><strong>约束解码</strong>：在需要严格复制输入的场景（代码、表格、实体名），用 N-Gram 匹配限制候选，减少幻觉。</li>
+  <li><strong>检索与记忆</strong>：kNN-LM、神经缓存、RETRO 等检索式方法，本质上都在用“相似上下文的历史续写”增强模型，和 N-Gram 的“找相同前缀的续写”一脉相承。</li>
+</ol>
+
+<p>一句话：<strong>神经网络负责泛化，N-Gram 负责记忆；两者结合，才接近“既会推理又能背诵”的语言模型。</strong></p>
+
+<h1 id="8-局限与适用边界">8 局限与适用边界</h1>
+
+<p>N-Gram 的局限并没有因为规模变大而消失：</p>
+
+<ul>
+  <li><strong>长距离依赖</strong>：固定阶数只能看局部；$\infty$-gram 用最长匹配缓解，但仍然依赖“历史中出现过相同片段”。</li>
+  <li><strong>语义泛化</strong>：同义替换、跨句指代、隐喻等，N-Gram 无法处理；它只认字面匹配。</li>
+  <li><strong>稀疏性</strong>：阶数越高，未观测组合越多；平滑只能缓解，不能消除。</li>
+  <li><strong>存储与计算</strong>：大词表下参数空间指数增长；即使只存观测值，万亿 token 的索引仍然可观。</li>
+  <li><strong>评价偏差</strong>：困惑度低不等于下游任务好；N-Gram 在需要推理的任务上天然吃亏。</li>
+</ul>
+
+<p><strong>表 5　N-Gram 与神经模型的适用边界</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">场景</th>
+      <th style="text-align: left">更合适的选择</th>
+      <th style="text-align: left">原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">低资源语言、边缘设备</td>
+      <td style="text-align: left">N-Gram</td>
+      <td style="text-align: left">无需训练、内存和算力需求低</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">延迟敏感的输入法/语音解码</td>
+      <td style="text-align: left">N-Gram</td>
+      <td style="text-align: left">查表快、可增量更新</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">代码、实体名、表格复制</td>
+      <td style="text-align: left">N-Gram 或混合</td>
+      <td style="text-align: left">精确匹配比参数记忆可靠</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">长尾专名、罕见搭配</td>
+      <td style="text-align: left">N-Gram 或检索增强</td>
+      <td style="text-align: left">只要出现过就能记住</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">语义相似、同义替换</td>
+      <td style="text-align: left">神经模型</td>
+      <td style="text-align: left">N-Gram 只认字面</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">长距离指代、篇章推理</td>
+      <td style="text-align: left">神经模型</td>
+      <td style="text-align: left">固定窗口或最长匹配都不够</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">开放域生成、对话</td>
+      <td style="text-align: left">神经模型</td>
+      <td style="text-align: left">需要泛化与创造性</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1 id="9-结语">9 结语</h1>
+
+<p>N-Gram 是“用局部近似整体”的第一次系统尝试。它把语言模型变成了可计算、可评价、可工程化的对象：链式法则定义了问题，马尔可夫假设给出了近似，最大似然给出了估计，平滑解决了稀疏，困惑度给出了度量。这些概念后来被神经语言模型完整继承，只是“查表”换成了“矩阵乘法”，“回退”换成了“注意力”。</p>
+
+<p>从马尔可夫到 Infini-Gram，变的是 $n$ 的大小、估计的方式和计算的规模；不变的是同一个目标：<strong>用上下文预测下一个 token</strong>。理解了 N-Gram，就理解了大模型技术栈的史前史，也获得了一把衡量“记忆与泛化”的尺子。</p>
+
+<h1 id="10-参考文献">10 参考文献</h1>
+
+<ol>
+  <li>A. A. Markov. An Example of Statistical Investigation of the Text Eugene Onegin Concerning the Connection of Samples in Chains. 1913；英译本见 Science in Context, 19(4), 2006.</li>
+  <li>C. E. Shannon. A Mathematical Theory of Communication. Bell System Technical Journal, 27(3):379–423, 1948.</li>
+  <li>C. E. Shannon. Prediction and Entropy of Printed English. Bell System Technical Journal, 30(1):50–64, 1951.</li>
+  <li>N. Chomsky. Three Models for the Description of Language. IRE Transactions on Information Theory, 2(3):113–124, 1956.</li>
+  <li>F. Jelinek and R. L. Mercer. Interpolated Estimation of Markov Source Parameters from Sparse Data. In Pattern Recognition in Practice, 1980.</li>
+  <li>S. M. Katz. Estimation of Probabilities from Sparse Data for the Language Model Component of a Speech Recognizer. IEEE Transactions on Acoustics, Speech, and Signal Processing, 35(3):400–401, 1987.</li>
+  <li>R. Kuhn and R. De Mori. A Cache-Based Natural Language Model for Speech Recognition. IEEE Transactions on Pattern Analysis and Machine Intelligence, 12(6):570–581, 1990.</li>
+  <li>I. H. Witten and T. C. Bell. The Zero-Frequency Problem: Estimating the Probabilities of Novel Events in Adaptive Text Compression. IEEE Transactions on Information Theory, 37(4):1085–1094, 1991.</li>
+  <li>P. F. Brown, P. V. deSouza, R. L. Mercer, V. J. Della Pietra, and J. C. Lai. Class-Based N-Gram Models of Natural Language. Computational Linguistics, 18(4):467–479, 1992.</li>
+  <li>R. Ney, U. Essen, and R. Kneser. On Structuring Probabilistic Dependences in Stochastic Language Modelling. Computer Speech &amp; Language, 8(1):1–38, 1994.</li>
+  <li>R. Kneser and H. Ney. Improved Backing-off for m-gram Language Modeling. ICASSP, 1995.</li>
+  <li>R. Rosenfeld. A Maximum Entropy Approach to Adaptive Statistical Language Modelling. Computer Speech &amp; Language, 10(3):187–228, 1996.</li>
+  <li>S. F. Chen and J. Goodman. An Empirical Study of Smoothing Techniques for Language Modeling. Computer Speech &amp; Language, 13(4):359–394, 1999.</li>
+  <li>Y. Bengio, R. Ducharme, P. Vincent, and C. Jauvin. A Neural Probabilistic Language Model. Journal of Machine Learning Research, 3:1137–1155, 2003.</li>
+  <li>Y. W. Teh. A Hierarchical Bayesian Language Model Based on Pitman-Yor Processes. ICML, 2006.</li>
+  <li>T. Brants, A. C. Popat, P. Xu, F. J. Och, and J. Dean. Large Language Models in Machine Translation. EMNLP-CoNLL, 2007.</li>
+  <li>K. Heafield. KenLM: Faster and Smaller Language Model Queries. WMT, 2011.</li>
+  <li>E. Grave, A. Joulin, and N. Usunier. Improving Neural Language Models with a Continuous Cache. ICLR, 2017.</li>
+  <li>A. Roy et al. N-Grammer: Augmenting Transformers with Latent N-Grams. arXiv:2207.06366, 2022.</li>
+  <li>A. Saxena. Prompt Lookup Decoding. GitHub, 2023.</li>
+  <li>J. Liu, S. Min, L. Zettlemoyer, Y. Choi, and H. Hajishirzi. Infini-Gram: Scaling Unbounded N-Gram Language Models to a Trillion Tokens. arXiv:2401.17377, 2024.</li>
+  <li>W. B. Cavnar and J. M. Trenkle. N-Gram-Based Text Categorization. 1994.</li>
+</ol>
+
+
+        
+        <div class="ai-notice">本文写作过程中使用了 AI 辅助整理，内容经作者核对与修改。</div> 
+    </div>
+</div>
+
+<script>
+    (function () {
+        var $side = $('#sidenav');
+        var $btn = $('#sidenavToggle');
+        var $body = $('#sidenavBody');
+    
+        /* ===== 1. 整体折叠 ===== */
+        $btn.on('click', function () {
+            $side.toggleClass('collapsed');
+            $btn.text($side.hasClass('collapsed') ? '+' : '−');
+        });
+    
+        /* ===== 2. 每级独立折叠 ===== */
+        $body.find('li').each(function () {
+            var $li = $(this);
+            var $sub = $li.children('ul');
+            if (!$sub.length) 
+            {
+                return;
+            }
+            $li.addClass('has-children');
+    
+            var $toggle = $('<span class="toc-toggle" aria-label="折叠该级">−</span>');
+            $li.prepend($toggle);
+        });
+    
+        $body.on('click', '.toc-toggle', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $li = $(this).closest('li');
+            $li.toggleClass('collapsed');
+            $(this).text($li.hasClass('collapsed') ? '+' : '−');
+        });
+    })();
+</script>
+  
+<!--mathjax 用以支持latex数学公式-->
+<script>
+    window.MathJax = {
+      loader: {
+        load: ['[tex]/enclose']
+      },
+      tex: {
+        // 行内公式：支持 \( ... \)
+        inlineMath: [['$', '$'],['\\(', '\\)']],
+        // 显示公式（居中）：支持 \[ ... \] 和 $$ ... $$
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        packages: {'[+]': ['enclose'],},
+        tags: 'ams',
+        tagSide: 'right', // 确保编号在右侧（默认值）
+        tagIndent: '1em'  // 调整编号与公式的间距
+      },
+      options: {
+        // 避免在代码块中误渲染
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+</script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<!--
+<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+-->
+ 
+</body>
+
+</html>
