@@ -1,32 +1,225 @@
-/* 表格样式 */
-/* 表格前一段文字默认为标题 */
-.entry p:has(+ table)  {
-    margin-bottom: 8px;
-    font-size: 16px;
-    color: #000000;
-    font-weight: bold;
+/* ============================================================
+   table.css — 正文表格样式
+   结构：变量 → 表题 → 滚动容器 → 表头表体 → 列宽模式 → 响应式 → 暗色
+   配套：/js/table.js（读取 <!-- table: ... --> 指令写入列宽）
+   ============================================================ */
+
+/* ---------- 变量（限定在 .entry 内，不污染全站） ---------- */
+.entry {
+    --tbl-line: #EDE6D8;          /* 行分隔线 */
+    --tbl-line-strong: #E1D5BC;   /* 表头下沿 */
+    --tbl-head-bg: #F8F3E8;       /* 表头底色 */
+    --tbl-head-text: #6B5533;     /* 表头文字 */
+    --tbl-stripe: #FCFAF4;        /* 斑马纹 */
+    --tbl-hover: #FBF2E0;         /* 悬停行 */
+    --tbl-fg: #2A2520;            /* 正文文字 */
+    --tbl-pad-y: 10px;
+    --tbl-pad-x: 14px;
+    /* 表格向卡片内边距外扩的距离；卡片内边距 40px，留这儿就是剩下的空隙 */
+    --tbl-bleed: 20px;
+}
+
+/* ---------- 表格前一段文字默认为表题 ---------- */
+.entry p:has(+ table),
+.entry p:has(+ .table-wrap) {
+    margin: 1.6em 0 0.7em;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tbl-head-text);
     text-align: center;
+    text-indent: 0;
+    letter-spacing: 0.02em;
 }
 
+/* ---------- 滚动容器（由 table.js 包裹） ---------- */
+.entry .table-wrap {
+    margin: 0 0 1.8em;
+    border: 1px solid var(--tbl-line);
+    border-radius: 6px;
+    background: #fff;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 桌面端：表格向两侧吃掉一部分卡片内边距，换取更宽的列，
+   同时和卡片边缘保留 20px 空隙（改 --tbl-bleed 即可调整） */
+@media (min-width: 1021px) {
+    .entry .table-wrap {
+        margin-left: calc(-1 * var(--tbl-bleed));
+        margin-right: calc(-1 * var(--tbl-bleed));
+    }
+}
+
+.entry .table-wrap:focus-visible {
+    outline: 2px solid #B8894A;
+    outline-offset: 2px;
+}
+
+.entry .table-wrap::-webkit-scrollbar { height: 8px; }
+.entry .table-wrap::-webkit-scrollbar-track { background: transparent; }
+.entry .table-wrap::-webkit-scrollbar-thumb {
+    background: #E3DACA;
+    border: 2px solid #fff;
+    border-radius: 4px;
+}
+.entry .table-wrap::-webkit-scrollbar-thumb:hover { background: #B8894A; }
+
+/* ---------- 表格主体 ---------- */
 .entry table {
+    width: 100%;
+    margin: 0 0 1.8em;
+    border: 1px solid var(--tbl-line);
+    border-radius: 4px;
     border-collapse: collapse;
-    font-size: 16px;
-    border: 1px solid #e7e7e772;
-    background: #ffffff;
-    table-layout: fixed;   /* 列宽平均分配 */
-    margin: 0 auto 30px;
-    width: 80%;
+    background: #fff;
+    color: var(--tbl-fg);
+    font-size: 15px;
+    line-height: 1.65;
+    table-layout: auto;             /* 默认：列宽按内容自适应 */
+    font-variant-numeric: tabular-nums;
 }
 
-.entry th {
-    font-weight: bold;
-    font-size: 16px;
-    background: #e7e7e7;
-    padding: 5px;
-    border: 1px solid #e7e7e7;
+/* 已被容器包裹时，边框交给容器 */
+.entry .table-wrap > table {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
 }
 
-.entry td {
-    padding: 5px;
-    border: 1px solid #e7e7e7;
+/* ---------- 表头 ---------- */
+.entry thead th {
+    padding: 11px var(--tbl-pad-x);
+    background: var(--tbl-head-bg);
+    border-bottom: 1px solid var(--tbl-line-strong);
+    color: var(--tbl-head-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    letter-spacing: 0.04em;
+    vertical-align: bottom;
+}
+
+/* ---------- 表体 ---------- */
+.entry tbody td {
+    padding: var(--tbl-pad-y) var(--tbl-pad-x);
+    border-bottom: 1px solid var(--tbl-line);
+    vertical-align: top;
+    text-indent: 0;
+    overflow-wrap: break-word;
+}
+
+.entry tbody tr:last-child > td { border-bottom: 0; }
+
+.entry tbody tr:nth-child(even) > td { background: var(--tbl-stripe); }
+.entry tbody tr:hover > td { background: var(--tbl-hover); }
+
+/* 首列稍作强调，便于快速定位行 */
+.entry tbody td:first-child {
+    color: #4A4030;
+    font-weight: 500;
+}
+
+/* 合并分组：首列为空的续行属于同一组，新的组标签行用虚线隔开
+   （只对确实存在空首列的表格生效，普通表格不受影响） */
+.entry tbody:has(> tr > td:first-child:empty) > tr + tr:has(> td:first-child:not(:empty)) > td {
+    border-top: 1px dashed #DCD3C2;
+}
+
+/* ---------- 单元格内部元素复位 ---------- */
+.entry td p,
+.entry th p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    text-indent: 0;
+}
+.entry td ul,
+.entry th ul {
+    margin: 0;
+    padding-left: 1.2em;
+}
+.entry td ol,
+.entry th ol { margin: 0; padding-left: 1.4em; }
+.entry td code { font-size: 0.92em; }
+
+/* ---------- 单元格内换行 ---------- */
+/* 用 <br> 写成多行的单元格：行距略收紧，多行之间不至于散开 */
+.entry th:has(br),
+.entry td:has(br) { line-height: 1.55; }
+
+/* 副行（补充说明）：<small> 或 <span class="sub"> 淡化处理，主次分明 */
+.entry td small,
+.entry td .sub {
+    color: #8C8474;
+    font-size: 0.86em;
+    font-weight: 400;
+}
+
+/* 单元格里的紧凑列表：<ul class="lines"><li>…</li></ul> */
+.entry td ul.lines,
+.entry th ul.lines {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+.entry td ul.lines > li,
+.entry th ul.lines > li { margin: 0; }
+.entry td ul.lines > li + li,
+.entry th ul.lines > li + li { margin-top: 2px; }
+
+/* ---------- 列宽模式 ---------- */
+/* 固定列宽：由 table.js 依据指令生成 <colgroup> 后附加此类 */
+.entry table.cols-fixed { table-layout: fixed; }
+
+/* 紧凑模式：<!-- table: compact --> */
+.entry table.is-compact { font-size: 14px; }
+.entry table.is-compact th,
+.entry table.is-compact td { padding: 6px 10px; }
+
+/* 列多又遇到窄容器时，给个可读的最小宽度，交给容器横向滚动
+   （由 table.js 判断后加 .min-table） */
+.entry table.min-table { min-width: 460px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 750px) {
+    .entry table { font-size: 14px; }
+    .entry thead th { padding: 9px 10px; font-size: 13px; }
+    .entry tbody td { padding: 8px 10px; }
+    .entry p:has(+ table),
+    .entry p:has(+ .table-wrap) { font-size: 14px; }
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+    .entry .table-wrap {
+        border-color: #ccc;
+        overflow: visible;
+    }
+    .entry table {
+        font-size: 11px;
+        page-break-inside: avoid;
+    }
+    .entry thead { display: table-header-group; }
+    .entry tbody tr:hover > td { background: transparent; }
+}
+
+/* ---------- 暗色模式 ---------- */
+@media (prefers-color-scheme: dark) {
+    .entry {
+        --tbl-line: #332F29;
+        --tbl-line-strong: #4A4438;
+        --tbl-head-bg: #26231D;
+        --tbl-head-text: #D9C49B;
+        --tbl-stripe: #201E1A;
+        --tbl-hover: #2C2822;
+        --tbl-fg: #E6E3DD;
+    }
+    .entry .table-wrap,
+    .entry table { background: #1C1A17; }
+    .entry tbody td:first-child { color: #DED7C8; }
+    .entry .table-wrap::-webkit-scrollbar-thumb {
+        background: #4A4438;
+        border-color: #1C1A17;
+    }
 }

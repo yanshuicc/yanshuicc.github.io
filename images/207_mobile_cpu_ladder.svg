@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1220" viewBox="0 0 900 1220" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title>手机 CPU 天梯图（2017—2026）</title>
+  <rect width="900" height="1220" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="16" y="30" font-size="20" font-weight="bold" fill="#333333">手机 CPU 天梯图（2017—2026）</text>
+
+  <!-- 刻度网格 -->
+  <g stroke="#eeeeee">
+    <line x1="305" y1="78" x2="305" y2="1142"/>
+    <line x1="410" y1="78" x2="410" y2="1142"/>
+    <line x1="515" y1="78" x2="515" y2="1142"/>
+    <line x1="620" y1="78" x2="620" y2="1142"/>
+    <line x1="725" y1="78" x2="725" y2="1142"/>
+    <line x1="830" y1="78" x2="830" y2="1142"/>
+  </g>
+  <g font-size="10" fill="#bbbbbb" text-anchor="middle">
+    <text x="305" y="74">1000</text>
+    <text x="410" y="74">2000</text>
+    <text x="515" y="74">3000</text>
+    <text x="620" y="74">4000</text>
+    <text x="725" y="74">5000</text>
+    <text x="830" y="74">6000</text>
+  </g>
+  <line x1="200" y1="78" x2="200" y2="1142" stroke="#dddddd"/>
+
+  <!-- 分层底色 -->
+  <rect x="8" y="80" width="884" height="218" rx="6" fill="#8e44ad" opacity="0.05"/>
+  <rect x="8" y="300" width="884" height="218" rx="6" fill="#d9534f" opacity="0.05"/>
+  <rect x="8" y="520" width="884" height="244" rx="6" fill="#e8913a" opacity="0.05"/>
+  <rect x="8" y="766" width="884" height="218" rx="6" fill="#e6c229" opacity="0.05"/>
+  <rect x="8" y="986" width="884" height="166" rx="6" fill="#3fae5a" opacity="0.05"/>
+
+  <!-- T0 2026 新款旗舰 -->
+  <rect x="16" y="82" width="14" height="14" rx="3" fill="#8e44ad"/>
+  <text x="36" y="94" font-size="15" font-weight="bold" fill="#333333">T0 2026 新款旗舰</text>
+  <text x="16" y="126.5" font-size="13.5" fill="#444444">A20 Pro</text>
+  <rect x="200" y="114" width="620" height="16" rx="3" fill="#8e44ad"/>
+  <text x="828" y="126.5" font-size="12" fill="#888888">约 5900</text>
+  <text x="16" y="152.5" font-size="13.5" fill="#444444">骁龙8 Elite Gen 6 Pro</text>
+  <rect x="200" y="140" width="605" height="16" rx="3" fill="#8e44ad"/>
+  <text x="813" y="152.5" font-size="12" fill="#888888">约 5750</text>
+  <text x="16" y="178.5" font-size="13.5" fill="#444444">小米玄戒O3</text>
+  <rect x="200" y="166" width="594" height="16" rx="3" fill="#8e44ad"/>
+  <text x="802" y="178.5" font-size="12" fill="#888888">约 5650</text>
+  <text x="16" y="204.5" font-size="13.5" fill="#444444">天玑9600 Pro</text>
+  <rect x="200" y="192" width="583" height="16" rx="3" fill="#8e44ad"/>
+  <text x="791" y="204.5" font-size="12" fill="#888888">约 5550</text>
+  <text x="16" y="230.5" font-size="13.5" fill="#444444">麒麟9050 Pro</text>
+  <rect x="200" y="218" width="494" height="16" rx="3" fill="#8e44ad"/>
+  <text x="702" y="230.5" font-size="12" fill="#888888">约 4700</text>
+  <text x="16" y="256.5" font-size="13.5" fill="#444444">Exynos 2600</text>
+  <rect x="200" y="244" width="473" height="16" rx="3" fill="#8e44ad"/>
+  <text x="681" y="256.5" font-size="12" fill="#888888">约 4500</text>
+  <text x="16" y="282.5" font-size="13.5" fill="#444444">Tensor G6</text>
+  <rect x="200" y="270" width="410" height="16" rx="3" fill="#8e44ad"/>
+  <text x="618" y="282.5" font-size="12" fill="#888888">约 3900</text>
+
+  <!-- T1 顶级旗舰 -->
+  <rect x="16" y="302" width="14" height="14" rx="3" fill="#d9534f"/>
+  <text x="36" y="314" font-size="15" font-weight="bold" fill="#333333">T1 顶级旗舰（2024—2025）</text>
+  <text x="16" y="346.5" font-size="13.5" fill="#444444">骁龙8 Elite Gen 5</text>
+  <rect x="200" y="334" width="557" height="16" rx="3" fill="#d9534f"/>
+  <text x="765" y="346.5" font-size="12" fill="#888888">约 5300</text>
+  <text x="16" y="372.5" font-size="13.5" fill="#444444">天玑9500</text>
+  <rect x="200" y="360" width="525" height="16" rx="3" fill="#d9534f"/>
+  <text x="733" y="372.5" font-size="12" fill="#888888">约 5000</text>
+  <text x="16" y="398.5" font-size="13.5" fill="#444444">A19 Pro</text>
+  <rect x="200" y="386" width="515" height="16" rx="3" fill="#d9534f"/>
+  <text x="723" y="398.5" font-size="12" fill="#888888">约 4900</text>
+  <text x="16" y="424.5" font-size="13.5" fill="#444444">天玑9400+</text>
+  <rect x="200" y="412" width="504" height="16" rx="3" fill="#d9534f"/>
+  <text x="712" y="424.5" font-size="12" fill="#888888">约 4800</text>
+  <text x="16" y="450.5" font-size="13.5" fill="#444444">骁龙8 Elite</text>
+  <rect x="200" y="438" width="473" height="16" rx="3" fill="#d9534f"/>
+  <text x="681" y="450.5" font-size="12" fill="#888888">约 4500</text>
+  <text x="16" y="476.5" font-size="13.5" fill="#444444">A19</text>
+  <rect x="200" y="464" width="462" height="16" rx="3" fill="#d9534f"/>
+  <text x="670" y="476.5" font-size="12" fill="#888888">约 4400</text>
+  <text x="16" y="502.5" font-size="13.5" fill="#444444">麒麟9030 Pro</text>
+  <rect x="200" y="490" width="368" height="16" rx="3" fill="#d9534f"/>
+  <text x="576" y="502.5" font-size="12" fill="#888888">约 3500</text>
+
+  <!-- T2 上代旗舰 -->
+  <rect x="16" y="522" width="14" height="14" rx="3" fill="#e8913a"/>
+  <text x="36" y="534" font-size="15" font-weight="bold" fill="#333333">T2 上代旗舰（2022—2023）</text>
+  <text x="16" y="566.5" font-size="13.5" fill="#444444">A18 Pro</text>
+  <rect x="200" y="554" width="452" height="16" rx="3" fill="#e8913a"/>
+  <text x="660" y="566.5" font-size="12" fill="#888888">约 4300</text>
+  <text x="16" y="592.5" font-size="13.5" fill="#444444">天玑9300</text>
+  <rect x="200" y="580" width="441" height="16" rx="3" fill="#e8913a"/>
+  <text x="649" y="592.5" font-size="12" fill="#888888">约 4200</text>
+  <text x="16" y="618.5" font-size="13.5" fill="#444444">骁龙8 Gen 3</text>
+  <rect x="200" y="606" width="420" height="16" rx="3" fill="#e8913a"/>
+  <text x="628" y="618.5" font-size="12" fill="#888888">约 4000</text>
+  <text x="16" y="644.5" font-size="13.5" fill="#444444">A17 Pro</text>
+  <rect x="200" y="632" width="357" height="16" rx="3" fill="#e8913a"/>
+  <text x="565" y="644.5" font-size="12" fill="#888888">约 3400</text>
+  <text x="16" y="670.5" font-size="13.5" fill="#444444">骁龙8 Gen 2</text>
+  <rect x="200" y="658" width="347" height="16" rx="3" fill="#e8913a"/>
+  <text x="555" y="670.5" font-size="12" fill="#888888">约 3300</text>
+  <text x="16" y="696.5" font-size="13.5" fill="#444444">天玑9200+</text>
+  <rect x="200" y="684" width="326" height="16" rx="3" fill="#e8913a"/>
+  <text x="534" y="696.5" font-size="12" fill="#888888">约 3100</text>
+  <text x="16" y="722.5" font-size="13.5" fill="#444444">麒麟9010</text>
+  <rect x="200" y="710" width="305" height="16" rx="3" fill="#e8913a"/>
+  <text x="513" y="722.5" font-size="12" fill="#888888">约 2900</text>
+  <text x="16" y="748.5" font-size="13.5" fill="#444444">麒麟9000S</text>
+  <rect x="200" y="736" width="252" height="16" rx="3" fill="#e8913a"/>
+  <text x="460" y="748.5" font-size="12" fill="#888888">约 2400</text>
+
+  <!-- T3 昔日旗舰 / 经典神U -->
+  <rect x="16" y="768" width="14" height="14" rx="3" fill="#e6c229"/>
+  <text x="36" y="780" font-size="15" font-weight="bold" fill="#333333">T3 昔日旗舰 / 经典神U（2019—2021）</text>
+  <text x="16" y="812.5" font-size="13.5" fill="#444444">A14</text>
+  <rect x="200" y="800" width="284" height="16" rx="3" fill="#e6c229"/>
+  <text x="492" y="812.5" font-size="12" fill="#888888">约 2700</text>
+  <text x="16" y="838.5" font-size="13.5" fill="#444444">麒麟9000</text>
+  <rect x="200" y="826" width="273" height="16" rx="3" fill="#e6c229"/>
+  <text x="481" y="838.5" font-size="12" fill="#888888">约 2600</text>
+  <text x="16" y="864.5" font-size="13.5" fill="#444444">骁龙888</text>
+  <rect x="200" y="852" width="252" height="16" rx="3" fill="#e6c229"/>
+  <text x="460" y="864.5" font-size="12" fill="#888888">约 2400</text>
+  <text x="16" y="890.5" font-size="13.5" fill="#444444">骁龙870</text>
+  <rect x="200" y="878" width="242" height="16" rx="3" fill="#e6c229"/>
+  <text x="450" y="890.5" font-size="12" fill="#888888">约 2300</text>
+  <text x="16" y="916.5" font-size="13.5" fill="#444444">骁龙865</text>
+  <rect x="200" y="904" width="221" height="16" rx="3" fill="#e6c229"/>
+  <text x="429" y="916.5" font-size="12" fill="#888888">约 2100</text>
+  <text x="16" y="942.5" font-size="13.5" fill="#444444">麒麟990 5G</text>
+  <rect x="200" y="930" width="210" height="16" rx="3" fill="#e6c229"/>
+  <text x="418" y="942.5" font-size="12" fill="#888888">约 2000</text>
+  <text x="16" y="968.5" font-size="13.5" fill="#444444">A13</text>
+  <rect x="200" y="956" width="200" height="16" rx="3" fill="#e6c229"/>
+  <text x="408" y="968.5" font-size="12" fill="#888888">约 1900</text>
+
+  <!-- T4 历史里程碑 / 老款旗舰 -->
+  <rect x="16" y="988" width="14" height="14" rx="3" fill="#3fae5a"/>
+  <text x="36" y="1000" font-size="15" font-weight="bold" fill="#333333">T4 历史里程碑 / 老款旗舰（2017—2018）</text>
+  <text x="16" y="1032.5" font-size="13.5" fill="#444444">麒麟980</text>
+  <rect x="200" y="1020" width="173" height="16" rx="3" fill="#3fae5a"/>
+  <text x="381" y="1032.5" font-size="12" fill="#888888">约 1650</text>
+  <text x="16" y="1058.5" font-size="13.5" fill="#444444">骁龙845</text>
+  <rect x="200" y="1046" width="158" height="16" rx="3" fill="#3fae5a"/>
+  <text x="366" y="1058.5" font-size="12" fill="#888888">约 1500</text>
+  <text x="16" y="1084.5" font-size="13.5" fill="#444444">A11</text>
+  <rect x="200" y="1072" width="147" height="16" rx="3" fill="#3fae5a"/>
+  <text x="355" y="1084.5" font-size="12" fill="#888888">约 1400</text>
+  <text x="16" y="1110.5" font-size="13.5" fill="#444444">骁龙835</text>
+  <rect x="200" y="1098" width="121" height="16" rx="3" fill="#3fae5a"/>
+  <text x="329" y="1110.5" font-size="12" fill="#888888">约 1150</text>
+  <text x="16" y="1136.5" font-size="13.5" fill="#444444">麒麟970</text>
+  <rect x="200" y="1124" width="110" height="16" rx="3" fill="#3fae5a"/>
+  <text x="318" y="1136.5" font-size="12" fill="#888888">约 1050</text>
+
+  <!-- 注释 -->
+  <text x="16" y="1178" font-size="11" fill="#999999">跑分为各机型公开测试的大致水平，同代不同机型因调度、散热不同存在浮动；麒麟为华为受限后的独立演进路线，仅供横向参考。</text>
+  <text x="16" y="1196" font-size="11" fill="#999999">2026 年新款（紫色）上市未久、二手存量少，以新机为主，图中数值为参照水平。</text>
+</svg>
